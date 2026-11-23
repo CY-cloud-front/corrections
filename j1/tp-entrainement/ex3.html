@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>3 · track-item</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <nav><a href="/ex1.html">1 · like-button</a><a href="/ex2.html">2 · playlist-header</a><a href="/ex3.html">3 · track-item</a><a href="/ex4.html">4 · play-list</a><a href="/">5 · music-app</a></nav>
+  <div style="background:#fff;border-radius:16px;max-width:900px">
+    <track-item track-id="1" artist="Queen" duration="354">Bohemian Rhapsody</track-item>
+    <track-item track-id="2" artist="Michael Jackson" duration="294" playing>Billie Jean</track-item>
+    <track-item track-id="3" artist="Daft Punk" duration="369">Get Lucky</track-item>
+  </div>
+  <p class="log" id="log">Cliquez sur un morceau.</p>
+  <script type="module">
+    import './src/track-item.js'
+    document.addEventListener('track-play', (e) => {
+      console.log('track-play', e.detail.id)
+      document.querySelector('#log').textContent = 'track-play : ' + e.detail.id
+    })
+  </script>
+</body>
+</html>

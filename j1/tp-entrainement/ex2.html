@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>2 · playlist-header</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <nav><a href="/ex1.html">1 · like-button</a><a href="/ex2.html">2 · playlist-header</a><a href="/ex3.html">3 · track-item</a><a href="/ex4.html">4 · play-list</a><a href="/">5 · music-app</a></nav>
+  <playlist-header name="Soirée code" author="Ada">
+    <like-button count="128"></like-button>
+  </playlist-header>
+  <script type="module">
+    import './src/like-button.js'
+    import './src/playlist-header.js'
+    // In the Console: $0.setAttribute('name', 'Road trip')
+  </script>
+</body>
+</html>

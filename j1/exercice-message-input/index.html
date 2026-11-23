@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TP J1 · message-input</title>
+    <style>
+      body { font-family: system-ui, sans-serif; max-width: 640px; margin: 40px auto; display: grid; gap: 24px; }
+    </style>
+  </head>
+  <body>
+    <h1>TP J1 · message-input</h1>
+
+    <section>
+      <h2>Version native</h2>
+      <message-input-natif placeholder="Écrire un message…" max-length="100"></message-input-natif>
+    </section>
+
+    <section>
+      <h2>Version Lit</h2>
+      <message-input-lit placeholder="Écrire un message…" max-length="100"></message-input-lit>
+    </section>
+
+    <section>
+      <h2>Messages reçus par le parent</h2>
+      <ul id="messages"></ul>
+    </section>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

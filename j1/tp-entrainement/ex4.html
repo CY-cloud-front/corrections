@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>4 · play-list</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <nav><a href="/ex1.html">1 · like-button</a><a href="/ex2.html">2 · playlist-header</a><a href="/ex3.html">3 · track-item</a><a href="/ex4.html">4 · play-list</a><a href="/">5 · music-app</a></nav>
+  <play-list style="background:#fff;border-radius:16px;padding-top:16px;max-width:900px"></play-list>
+  <script type="module">
+    import './src/play-list.js'
+    const playlist = document.querySelector('play-list')
+    playlist.tracks = [
+      { id: 1, title: 'Bohemian Rhapsody', artist: 'Queen', duration: 354 },
+      { id: 2, title: 'Billie Jean', artist: 'Michael Jackson', duration: 294 },
+      { id: 3, title: 'Get Lucky', artist: 'Daft Punk', duration: 369 },
+    ]
+    // In the Console: playlist.tracks = []  →  "Playlist vide"
+    window.playlist = playlist
+  </script>
+</body>
+</html>

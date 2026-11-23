@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>1 · like-button</title>
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    /* Encapsulation check: must not change the button */
+    button { color: red; }
+  </style>
+</head>
+<body>
+  <nav><a href="/ex1.html">1 · like-button</a><a href="/ex2.html">2 · playlist-header</a><a href="/ex3.html">3 · track-item</a><a href="/ex4.html">4 · play-list</a><a href="/">5 · music-app</a></nav>
+  <like-button count="127"></like-button>
+  <p class="log" id="log">Cliquez sur le bouton.</p>
+  <script type="module">
+    import './src/like-button.js'
+    document.addEventListener('like', (e) => {
+      console.log('like', e.detail.count)
+      document.querySelector('#log').textContent = 'like : ' + e.detail.count
+    })
+  </script>
+</body>
+</html>

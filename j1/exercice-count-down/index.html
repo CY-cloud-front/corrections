@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Exercice count-down</title>
+  <style>
+    count-down { --countdown-color: #B4410F; font-size: 48px; }
+  </style>
+</head>
+<body>
+  <count-down from="5">Décollage dans</count-down>
+  <p id="msg"></p>
+  <script type="module">
+    import './count-down.js'
+    const cd = document.querySelector('count-down')
+    cd.addEventListener('done', () => {
+      document.querySelector('#msg').textContent = 'Décollage !'
+    })
+  </script>
+</body>
+</html>
