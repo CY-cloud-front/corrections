@@ -6,6 +6,7 @@
   border: 1px solid var(--border);
   border-radius: 12px;
   background: var(--surface);
+  cursor: grab;
 }
 
 .title {
@@ -32,7 +33,25 @@
 }
 
 .actions {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+}
+
+.prev {
+  grid-column: 1;
+  justify-self: start;
+}
+
+.remove {
+  grid-column: 2;
+  padding: 0;
+  border: none;
+  font-size: 0.8rem;
+  text-decoration: underline;
+  color: var(--muted);
+  background: none;
+  cursor: pointer;
 }
 
 .move {
@@ -44,7 +63,8 @@
 }
 
 .next {
-  margin-left: auto;
+  grid-column: 3;
+  justify-self: end;
 }
 
 .design {

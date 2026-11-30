@@ -1,9 +1,13 @@
 import styles from './TaskCard.module.css'
 
 // onMove receives -1 for the previous column, 1 for the next one
-export function TaskCard({ task, onMove }) {
+export function TaskCard({ task, onMove, onRemove }) {
   return (
-    <article className={styles.card}>
+    <article
+      className={styles.card}
+      draggable
+      onDragStart={(event) => event.dataTransfer.setData('text/plain', String(task.id))}
+    >
       <h3 className={styles.title}>{task.title}</h3>
       <div className={styles.meta}>
         {task.tag && (
@@ -16,7 +20,7 @@ export function TaskCard({ task, onMove }) {
       <div className={styles.actions}>
         {task.status !== 'todo' && (
           <button
-            className={styles.move}
+            className={`${styles.move} ${styles.prev}`}
             type="button"
             aria-label="Déplacer vers la colonne précédente"
             onClick={() => onMove(-1)}
@@ -24,6 +28,9 @@ export function TaskCard({ task, onMove }) {
             ←
           </button>
         )}
+        <button className={styles.remove} type="button" onClick={onRemove}>
+          Supprimer
+        </button>
         {task.status !== 'done' && (
           <button
             className={`${styles.move} ${styles.next}`}

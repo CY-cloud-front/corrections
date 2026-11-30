@@ -50,6 +50,14 @@ function App() {
     )
   }
 
+  function setStatus(id, status) {
+    setTasks(tasks.map((task) => (task.id === id ? { ...task, status } : task)))
+  }
+
+  function removeTask(id) {
+    setTasks(tasks.filter((task) => task.id !== id))
+  }
+
   return (
     <>
       <h1>Kanban</h1>
@@ -87,6 +95,8 @@ function App() {
             tasks={tasksOfColumn(visibleTasks, column.status)}
             onAdd={column.status === 'todo' ? addTask : undefined}
             onMove={moveTask}
+            onRemove={removeTask}
+            onDropTask={(id) => setStatus(id, column.status)}
           />
         ))}
       </div>
