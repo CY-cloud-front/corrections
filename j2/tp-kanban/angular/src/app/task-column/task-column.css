@@ -31,3 +31,9 @@
   padding: 0;
   list-style: none;
 }
+
+.empty {
+  margin: 0;
+  font-style: italic;
+  color: var(--muted);
+}

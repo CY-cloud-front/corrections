@@ -6,11 +6,15 @@
   @if (withForm()) {
     <app-add-task-form (add)="add.emit($event)" />
   }
-  <ul class="list">
-    @for (task of tasks(); track task.id) {
-      <li>
-        <app-task-card [task]="task" (move)="move.emit({ id: task.id, direction: $event })" />
-      </li>
-    }
-  </ul>
+  @if (tasks().length === 0) {
+    <p class="empty">Aucune tâche</p>
+  } @else {
+    <ul class="list">
+      @for (task of tasks(); track task.id) {
+        <li>
+          <app-task-card [task]="task" (move)="move.emit({ id: task.id, direction: $event })" />
+        </li>
+      }
+    </ul>
+  }
 </section>

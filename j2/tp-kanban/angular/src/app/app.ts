@@ -8,6 +8,8 @@ const statuses: { status: Status; title: string }[] = [
   { status: 'done', title: 'Fait' },
 ];
 
+const tags = ['Design', 'Front', 'Back', 'Bug'];
+
 @Component({
   imports: [TaskColumn],
   selector: 'app-root',
@@ -15,13 +17,26 @@ const statuses: { status: Status; title: string }[] = [
   templateUrl: './app.html',
 })
 export class App {
+  protected readonly tags = tags;
+
   protected readonly tasks = signal<Task[]>(initialTasks);
+  protected readonly search = signal('');
+  protected readonly tag = signal('');
+
+  // Derived from the signals, never stored
+  protected readonly visibleTasks = computed(() =>
+    this.tasks().filter(
+      (task) =>
+        task.title.toLowerCase().includes(this.search().toLowerCase()) &&
+        (this.tag() === '' || task.tag === this.tag()),
+    ),
+  );
 
   // Each column gets only the tasks of its status
   protected readonly columns = computed(() =>
     statuses.map((column) => ({
       ...column,
-      tasks: this.tasks().filter((task) => task.status === column.status),
+      tasks: this.visibleTasks().filter((task) => task.status === column.status),
     })),
   );
 

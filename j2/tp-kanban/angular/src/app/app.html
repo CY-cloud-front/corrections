@@ -1,4 +1,27 @@
 <h1>Kanban</h1>
+<div class="filters">
+  <input
+    #searchField
+    class="field"
+    type="search"
+    aria-label="Rechercher une tâche"
+    placeholder="Rechercher"
+    [value]="search()"
+    (input)="search.set(searchField.value)"
+  />
+  <select
+    #tagField
+    class="field"
+    aria-label="Filtrer par étiquette"
+    [value]="tag()"
+    (change)="tag.set(tagField.value)"
+  >
+    <option value="">Toutes</option>
+    @for (tagName of tags; track tagName) {
+      <option [value]="tagName">{{ tagName }}</option>
+    }
+  </select>
+</div>
 <div class="board">
   @for (column of columns(); track column.status) {
     <app-task-column
