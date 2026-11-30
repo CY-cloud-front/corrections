@@ -11,13 +11,17 @@ export function Column({ title, tasks, onAdd, onMove }) {
         <span className={styles.count}>{tasks.length}</span>
       </header>
       {onAdd && <AddTaskForm onAdd={onAdd} />}
-      <ul className={styles.list}>
-        {tasks.map((task) => (
-          <li key={task.id}>
-            <TaskCard task={task} onMove={(direction) => onMove(task.id, direction)} />
-          </li>
-        ))}
-      </ul>
+      {tasks.length === 0 ? (
+        <p className={styles.empty}>Aucune tâche</p>
+      ) : (
+        <ul className={styles.list}>
+          {tasks.map((task) => (
+            <li key={task.id}>
+              <TaskCard task={task} onMove={(direction) => onMove(task.id, direction)} />
+            </li>
+          ))}
+        </ul>
+      )}
     </section>
   )
 }
