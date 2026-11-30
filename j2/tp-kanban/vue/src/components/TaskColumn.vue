@@ -8,8 +8,8 @@ defineProps({
   withForm: { type: Boolean, default: false },
 })
 
-// The column only passes the new title on to its parent
-const emit = defineEmits(['add'])
+// The column only passes the events on to its parent
+const emit = defineEmits(['add', 'move'])
 </script>
 
 <template>
@@ -21,7 +21,7 @@ const emit = defineEmits(['add'])
     <AddTaskForm v-if="withForm" @add="emit('add', $event)" />
     <ul class="list">
       <li v-for="task in tasks" :key="task.id">
-        <TaskCard :task="task" />
+        <TaskCard :task="task" @move="emit('move', task.id, $event)" />
       </li>
     </ul>
   </section>

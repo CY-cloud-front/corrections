@@ -2,6 +2,9 @@
 defineProps({
   task: { type: Object, required: true },
 })
+
+// move receives -1 for the previous column, 1 for the next one
+const emit = defineEmits(['move'])
 </script>
 
 <template>
@@ -10,6 +13,26 @@ defineProps({
     <div class="meta">
       <span v-if="task.tag" class="tag">{{ task.tag }}</span>
       <span v-if="task.assignee">{{ task.assignee }}</span>
+    </div>
+    <div class="actions">
+      <button
+        v-if="task.status !== 'todo'"
+        class="move"
+        type="button"
+        aria-label="Déplacer vers la colonne précédente"
+        @click="emit('move', -1)"
+      >
+        ←
+      </button>
+      <button
+        v-if="task.status !== 'done'"
+        class="move next"
+        type="button"
+        aria-label="Déplacer vers la colonne suivante"
+        @click="emit('move', 1)"
+      >
+        →
+      </button>
     </div>
   </article>
 </template>
@@ -46,5 +69,21 @@ defineProps({
   font-weight: 600;
   color: #1f3f8f;
   background: #e3eafb;
+}
+
+.actions {
+  display: flex;
+}
+
+.move {
+  padding: 0.1rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  cursor: pointer;
+}
+
+.next {
+  margin-left: auto;
 }
 </style>

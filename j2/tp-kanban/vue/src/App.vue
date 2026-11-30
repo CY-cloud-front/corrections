@@ -22,6 +22,15 @@ const columns = computed(() =>
 function addTask(title) {
   tasks.value.push({ id: Date.now(), title, tag: '', assignee: '', status: 'todo' })
 }
+
+function moveTask(id, direction) {
+  const order = statuses.map((column) => column.status)
+  tasks.value = tasks.value.map((task) => {
+    if (task.id !== id) return task
+    const next = order[order.indexOf(task.status) + direction]
+    return { ...task, status: next }
+  })
+}
 </script>
 
 <template>
@@ -34,6 +43,7 @@ function addTask(title) {
       :tasks="column.tasks"
       :with-form="column.status === 'todo'"
       @add="addTask"
+      @move="moveTask"
     />
   </div>
 </template>
