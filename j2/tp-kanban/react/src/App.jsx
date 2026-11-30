@@ -17,6 +17,17 @@ function App() {
     setTasks([...tasks, newTask])
   }
 
+  function moveTask(id, direction) {
+    const statuses = columns.map((column) => column.status)
+    setTasks(
+      tasks.map((task) => {
+        if (task.id !== id) return task
+        const next = statuses[statuses.indexOf(task.status) + direction]
+        return { ...task, status: next }
+      }),
+    )
+  }
+
   return (
     <>
       <h1>Kanban</h1>
@@ -27,6 +38,7 @@ function App() {
             title={column.title}
             tasks={tasks.filter((task) => task.status === column.status)}
             onAdd={column.status === 'todo' ? addTask : undefined}
+            onMove={moveTask}
           />
         ))}
       </div>

@@ -3,7 +3,7 @@ import { AddTaskForm } from './AddTaskForm'
 import styles from './Column.module.css'
 
 // onAdd is only passed to the column that shows the form
-export function Column({ title, tasks, onAdd }) {
+export function Column({ title, tasks, onAdd, onMove }) {
   return (
     <section className={styles.column}>
       <header className={styles.header}>
@@ -14,7 +14,7 @@ export function Column({ title, tasks, onAdd }) {
       <ul className={styles.list}>
         {tasks.map((task) => (
           <li key={task.id}>
-            <TaskCard task={task} />
+            <TaskCard task={task} onMove={(direction) => onMove(task.id, direction)} />
           </li>
         ))}
       </ul>

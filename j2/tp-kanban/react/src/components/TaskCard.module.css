@@ -30,3 +30,19 @@
   color: #1f3f8f;
   background: #e3eafb;
 }
+
+.actions {
+  display: flex;
+}
+
+.move {
+  padding: 0.1rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  cursor: pointer;
+}
+
+.next {
+  margin-left: auto;
+}
