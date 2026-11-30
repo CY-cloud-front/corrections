@@ -28,9 +28,18 @@ const visibleTasks = computed(() =>
 const columns = computed(() =>
   statuses.map((column) => ({
     ...column,
-    tasks: visibleTasks.value.filter((task) => task.status === column.status),
+    // filter already returns a new array, so sorting it leaves the tasks untouched
+    tasks: visibleTasks.value
+      .filter((task) => task.status === column.status)
+      .sort((a, b) => a.title.localeCompare(b.title, 'fr')),
   })),
 )
+
+const summary = computed(() => {
+  const total = tasks.value.length
+  const done = tasks.value.filter((task) => task.status === 'done').length
+  return `${total} ${total > 1 ? 'tâches' : 'tâche'}, dont ${done} ${done > 1 ? 'terminées' : 'terminée'}`
+})
 
 function addTask(title) {
   tasks.value.push({ id: Date.now(), title, tag: '', assignee: '', status: 'todo' })
@@ -48,6 +57,7 @@ function moveTask(id, direction) {
 
 <template>
   <h1>Kanban</h1>
+  <p class="summary">{{ summary }}</p>
   <div class="filters">
     <input
       v-model="search"
@@ -94,5 +104,10 @@ function moveTask(id, direction) {
   border: 1px solid var(--border);
   border-radius: 8px;
   background: var(--surface);
+}
+
+.summary {
+  margin: -1rem 0 1.5rem;
+  color: var(--muted);
 }
 </style>
