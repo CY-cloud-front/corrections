@@ -36,9 +36,18 @@ export class App {
   protected readonly columns = computed(() =>
     statuses.map((column) => ({
       ...column,
-      tasks: this.visibleTasks().filter((task) => task.status === column.status),
+      // filter already returns a new array, so sorting it leaves the tasks untouched
+      tasks: this.visibleTasks()
+        .filter((task) => task.status === column.status)
+        .sort((a, b) => a.title.localeCompare(b.title, 'fr')),
     })),
   );
+
+  protected readonly summary = computed(() => {
+    const total = this.tasks().length;
+    const done = this.tasks().filter((task) => task.status === 'done').length;
+    return `${total} ${total > 1 ? 'tâches' : 'tâche'}, dont ${done} ${done > 1 ? 'terminées' : 'terminée'}`;
+  });
 
   protected addTask(title: string) {
     const newTask: Task = { id: Date.now(), title, tag: '', assignee: '', status: 'todo' };
