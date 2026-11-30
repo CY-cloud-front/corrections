@@ -6,8 +6,12 @@ export function TaskCard({ task, onMove }) {
     <article className={styles.card}>
       <h3 className={styles.title}>{task.title}</h3>
       <div className={styles.meta}>
-        {task.tag && <span className={styles.tag}>{task.tag}</span>}
-        {task.assignee && <span>{task.assignee}</span>}
+        {task.tag && (
+          <span className={`${styles.tag} ${styles[task.tag.toLowerCase()] ?? ''}`}>{task.tag}</span>
+        )}
+        <span className={task.assignee ? undefined : styles.unassigned}>
+          {task.assignee || 'Non assignée'}
+        </span>
       </div>
       <div className={styles.actions}>
         {task.status !== 'todo' && (
