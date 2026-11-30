@@ -2,11 +2,9 @@
   <h3 class="title">{{ task().title }}</h3>
   <div class="meta">
     @if (task().tag) {
-      <span class="tag">{{ task().tag }}</span>
+      <span class="tag" [class]="task().tag.toLowerCase()">{{ task().tag }}</span>
     }
-    @if (task().assignee) {
-      <span>{{ task().assignee }}</span>
-    }
+    <span [class.unassigned]="!task().assignee">{{ task().assignee || 'Non assignée' }}</span>
   </div>
   <div class="actions">
     @if (task().status !== 'todo') {

@@ -46,3 +46,27 @@
 .next {
   margin-left: auto;
 }
+
+.design {
+  color: #1f3f8f;
+  background: #e3eafb;
+}
+
+.front {
+  color: #245a2e;
+  background: #e5f1e4;
+}
+
+.back {
+  color: #704b80;
+  background: #f0e4f4;
+}
+
+.bug {
+  color: #8a310b;
+  background: #fbe6dd;
+}
+
+.unassigned {
+  font-style: italic;
+}
