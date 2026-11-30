@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { tags, tasks as initialTasks } from './data/tasks'
 import TaskColumn from './components/TaskColumn.vue'
 
@@ -9,9 +9,29 @@ const statuses = [
   { status: 'done', title: 'Fait' },
 ]
 
-const tasks = ref(initialTasks)
+const storageKey = 'kanban-tasks'
+
+// Saved tasks if there are any, the starting tasks otherwise
+function loadTasks() {
+  try {
+    const saved = localStorage.getItem(storageKey)
+    return saved ? JSON.parse(saved) : initialTasks
+  } catch {
+    return initialTasks
+  }
+}
+
+const tasks = ref(loadTasks())
 const search = ref('')
 const tag = ref('')
+
+// deep: true so that a push into the array is saved too
+watch(tasks, (value) => localStorage.setItem(storageKey, JSON.stringify(value)), { deep: true })
+
+function resetFilters() {
+  search.value = ''
+  tag.value = ''
+}
 
 // Derived from the state, never stored
 const visibleTasks = computed(() =>
@@ -77,6 +97,7 @@ function removeTask(id) {
       <option value="">Toutes</option>
       <option v-for="tagName in tags" :key="tagName" :value="tagName">{{ tagName }}</option>
     </select>
+    <button class="reset" type="button" @click="resetFilters">Réinitialiser</button>
   </div>
   <div class="board">
     <TaskColumn
@@ -118,5 +139,13 @@ function removeTask(id) {
 .summary {
   margin: -1rem 0 1.5rem;
   color: var(--muted);
+}
+
+.reset {
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  cursor: pointer;
 }
 </style>
