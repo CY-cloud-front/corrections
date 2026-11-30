@@ -6,6 +6,7 @@
       [tasks]="column.tasks"
       [withForm]="column.status === 'todo'"
       (add)="addTask($event)"
+      (move)="moveTask($event)"
     />
   }
 </div>

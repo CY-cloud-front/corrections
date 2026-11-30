@@ -29,4 +29,15 @@ export class App {
     const newTask: Task = { id: Date.now(), title, tag: '', assignee: '', status: 'todo' };
     this.tasks.update((tasks) => [...tasks, newTask]);
   }
+
+  protected moveTask({ id, direction }: { id: number; direction: number }) {
+    const order = statuses.map((column) => column.status);
+    this.tasks.update((tasks) =>
+      tasks.map((task) => {
+        if (task.id !== id) return task;
+        const next = order[order.indexOf(task.status) + direction];
+        return { ...task, status: next };
+      }),
+    );
+  }
 }

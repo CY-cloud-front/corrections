@@ -8,4 +8,26 @@
       <span>{{ task().assignee }}</span>
     }
   </div>
+  <div class="actions">
+    @if (task().status !== 'todo') {
+      <button
+        class="move"
+        type="button"
+        aria-label="Déplacer vers la colonne précédente"
+        (click)="move.emit(-1)"
+      >
+        ←
+      </button>
+    }
+    @if (task().status !== 'done') {
+      <button
+        class="move next"
+        type="button"
+        aria-label="Déplacer vers la colonne suivante"
+        (click)="move.emit(1)"
+      >
+        →
+      </button>
+    }
+  </div>
 </article>

@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, input, output } from '@angular/core';
 import { Task } from '../data/tasks';
 
 @Component({
@@ -8,4 +8,7 @@ import { Task } from '../data/tasks';
 })
 export class TaskCard {
   task = input.required<Task>();
+
+  // -1 for the previous column, 1 for the next one
+  move = output<number>();
 }

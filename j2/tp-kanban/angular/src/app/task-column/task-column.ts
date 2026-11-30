@@ -14,6 +14,7 @@ export class TaskColumn {
   tasks = input.required<Task[]>();
   withForm = input(false);
 
-  // The column only passes the new title on to its parent
+  // The column only passes the events on to its parent
   add = output<string>();
+  move = output<{ id: number; direction: number }>();
 }

@@ -8,7 +8,9 @@
   }
   <ul class="list">
     @for (task of tasks(); track task.id) {
-      <li><app-task-card [task]="task" /></li>
+      <li>
+        <app-task-card [task]="task" (move)="move.emit({ id: task.id, direction: $event })" />
+      </li>
     }
   </ul>
 </section>
