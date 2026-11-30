@@ -1,0 +1,58 @@
+<script setup>
+import TaskCard from './TaskCard.vue'
+
+defineProps({
+  title: { type: String, required: true },
+  tasks: { type: Array, required: true },
+})
+</script>
+
+<template>
+  <section class="column">
+    <header class="header">
+      <h2 class="name">{{ title }}</h2>
+      <span class="count">{{ tasks.length }}</span>
+    </header>
+    <ul class="list">
+      <li v-for="task in tasks" :key="task.id">
+        <TaskCard :task="task" />
+      </li>
+    </ul>
+  </section>
+</template>
+
+<style scoped>
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem;
+  border-radius: 16px;
+  background: var(--column);
+}
+
+.header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.name {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.count {
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+</style>

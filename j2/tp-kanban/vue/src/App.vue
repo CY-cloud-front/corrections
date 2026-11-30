@@ -1,22 +1,42 @@
 <script setup>
-import { tasks } from './data/tasks'
-import TaskCard from './components/TaskCard.vue'
+import { computed, ref } from 'vue'
+import { tasks as initialTasks } from './data/tasks'
+import TaskColumn from './components/TaskColumn.vue'
+
+const statuses = [
+  { status: 'todo', title: 'À faire' },
+  { status: 'doing', title: 'En cours' },
+  { status: 'done', title: 'Fait' },
+]
+
+const tasks = ref(initialTasks)
+
+// Each column gets only the tasks of its status
+const columns = computed(() =>
+  statuses.map((column) => ({
+    ...column,
+    tasks: tasks.value.filter((task) => task.status === column.status),
+  })),
+)
 </script>
 
 <template>
   <h1>Kanban</h1>
-  <div class="cards">
-    <TaskCard :task="tasks[0]" />
-    <TaskCard :task="tasks[3]" />
-    <TaskCard :task="tasks[5]" />
+  <div class="board">
+    <TaskColumn
+      v-for="column in columns"
+      :key="column.status"
+      :title="column.title"
+      :tasks="column.tasks"
+    />
   </div>
 </template>
 
 <style scoped>
-.cards {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  max-width: 20rem;
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: start;
 }
 </style>
