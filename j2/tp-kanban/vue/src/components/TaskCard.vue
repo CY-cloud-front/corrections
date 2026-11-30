@@ -11,8 +11,8 @@ const emit = defineEmits(['move'])
   <article class="card">
     <h3 class="title">{{ task.title }}</h3>
     <div class="meta">
-      <span v-if="task.tag" class="tag">{{ task.tag }}</span>
-      <span v-if="task.assignee">{{ task.assignee }}</span>
+      <span v-if="task.tag" :class="['tag', task.tag.toLowerCase()]">{{ task.tag }}</span>
+      <span :class="{ unassigned: !task.assignee }">{{ task.assignee || 'Non assignée' }}</span>
     </div>
     <div class="actions">
       <button
@@ -85,5 +85,29 @@ const emit = defineEmits(['move'])
 
 .next {
   margin-left: auto;
+}
+
+.design {
+  color: #1f3f8f;
+  background: #e3eafb;
+}
+
+.front {
+  color: #245a2e;
+  background: #e5f1e4;
+}
+
+.back {
+  color: #704b80;
+  background: #f0e4f4;
+}
+
+.bug {
+  color: #8a310b;
+  background: #fbe6dd;
+}
+
+.unassigned {
+  font-style: italic;
 }
 </style>
