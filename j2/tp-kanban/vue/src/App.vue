@@ -9,13 +9,26 @@ const statuses = [
   { status: 'done', title: 'Fait' },
 ]
 
+const tags = ['Design', 'Front', 'Back', 'Bug']
+
 const tasks = ref(initialTasks)
+const search = ref('')
+const tag = ref('')
+
+// Derived from the state, never stored
+const visibleTasks = computed(() =>
+  tasks.value.filter(
+    (task) =>
+      task.title.toLowerCase().includes(search.value.toLowerCase()) &&
+      (tag.value === '' || task.tag === tag.value),
+  ),
+)
 
 // Each column gets only the tasks of its status
 const columns = computed(() =>
   statuses.map((column) => ({
     ...column,
-    tasks: tasks.value.filter((task) => task.status === column.status),
+    tasks: visibleTasks.value.filter((task) => task.status === column.status),
   })),
 )
 
@@ -35,6 +48,19 @@ function moveTask(id, direction) {
 
 <template>
   <h1>Kanban</h1>
+  <div class="filters">
+    <input
+      v-model="search"
+      class="field"
+      type="search"
+      aria-label="Rechercher une tâche"
+      placeholder="Rechercher"
+    />
+    <select v-model="tag" class="field" aria-label="Filtrer par étiquette">
+      <option value="">Toutes</option>
+      <option v-for="tagName in tags" :key="tagName" :value="tagName">{{ tagName }}</option>
+    </select>
+  </div>
   <div class="board">
     <TaskColumn
       v-for="column in columns"
@@ -54,5 +80,19 @@ function moveTask(id, direction) {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem;
   align-items: start;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.field {
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
 }
 </style>

@@ -19,7 +19,8 @@ const emit = defineEmits(['add', 'move'])
       <span class="count">{{ tasks.length }}</span>
     </header>
     <AddTaskForm v-if="withForm" @add="emit('add', $event)" />
-    <ul class="list">
+    <p v-if="tasks.length === 0" class="empty">Aucune tâche</p>
+    <ul v-else class="list">
       <li v-for="task in tasks" :key="task.id">
         <TaskCard :task="task" @move="emit('move', task.id, $event)" />
       </li>
@@ -60,5 +61,11 @@ const emit = defineEmits(['add', 'move'])
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+.empty {
+  margin: 0;
+  font-style: italic;
+  color: var(--muted);
 }
 </style>
