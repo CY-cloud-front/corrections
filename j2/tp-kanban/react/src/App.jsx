@@ -11,6 +11,19 @@ const columns = [
 
 const tags = ['Design', 'Front', 'Back', 'Bug']
 
+function summary(total, done) {
+  const tasksLabel = total > 1 ? 'tâches' : 'tâche'
+  const doneLabel = done > 1 ? 'terminées' : 'terminée'
+  return `${total} ${tasksLabel}, dont ${done} ${doneLabel}`
+}
+
+// filter already returns a new array, so sorting it leaves the tasks untouched
+function tasksOfColumn(tasks, status) {
+  return tasks
+    .filter((task) => task.status === status)
+    .sort((a, b) => a.title.localeCompare(b.title, 'fr'))
+}
+
 function App() {
   const [tasks, setTasks] = useState(initialTasks)
   const [search, setSearch] = useState('')
@@ -41,6 +54,9 @@ function App() {
   return (
     <>
       <h1>Kanban</h1>
+      <p className={styles.summary}>
+        {summary(tasks.length, tasks.filter((task) => task.status === 'done').length)}
+      </p>
       <div className={styles.filters}>
         <input
           className={styles.field}
@@ -69,7 +85,7 @@ function App() {
           <Column
             key={column.status}
             title={column.title}
-            tasks={visibleTasks.filter((task) => task.status === column.status)}
+            tasks={tasksOfColumn(visibleTasks, column.status)}
             onAdd={column.status === 'todo' ? addTask : undefined}
             onMove={moveTask}
           />
