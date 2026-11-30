@@ -1,15 +1,25 @@
 import { tasks } from './data/tasks'
-import { TaskCard } from './components/TaskCard'
+import { Column } from './components/Column'
 import styles from './App.module.css'
+
+const columns = [
+  { status: 'todo', title: 'À faire' },
+  { status: 'doing', title: 'En cours' },
+  { status: 'done', title: 'Fait' },
+]
 
 function App() {
   return (
     <>
       <h1>Kanban</h1>
-      <div className={styles.cards}>
-        <TaskCard task={tasks[0]} />
-        <TaskCard task={tasks[3]} />
-        <TaskCard task={tasks[5]} />
+      <div className={styles.board}>
+        {columns.map((column) => (
+          <Column
+            key={column.status}
+            title={column.title}
+            tasks={tasks.filter((task) => task.status === column.status)}
+          />
+        ))}
       </div>
     </>
   )
