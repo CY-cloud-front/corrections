@@ -1,6 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue'
-import { tasks as initialTasks } from './data/tasks'
+import { tags, tasks as initialTasks } from './data/tasks'
 import TaskColumn from './components/TaskColumn.vue'
 
 const statuses = [
@@ -8,8 +8,6 @@ const statuses = [
   { status: 'doing', title: 'En cours' },
   { status: 'done', title: 'Fait' },
 ]
-
-const tags = ['Design', 'Front', 'Back', 'Bug']
 
 const tasks = ref(initialTasks)
 const search = ref('')
@@ -41,8 +39,9 @@ const summary = computed(() => {
   return `${total} ${total > 1 ? 'tâches' : 'tâche'}, dont ${done} ${done > 1 ? 'terminées' : 'terminée'}`
 })
 
-function addTask(title) {
-  tasks.value.push({ id: Date.now(), title, tag: '', assignee: '', status: 'todo' })
+// fields holds the title, tag and assignee chosen in the form
+function addTask(fields) {
+  tasks.value.push({ id: Date.now(), ...fields, status: 'todo' })
 }
 
 function moveTask(id, direction) {
