@@ -10,6 +10,18 @@ Corrections des exercices et des TP du cours de développement front.
 | [`j1/exercice-message-input`](j1/exercice-message-input) | Exercice message-input, en Lit et en natif |
 | [`j1/tp-entrainement`](j1/tp-entrainement) | TP d'entraînement : le mini lecteur de musique, en natif et en Lit |
 
+## Jour 2 · Frameworks
+
+Le TP évolutif : un tableau Kanban, étape par étape, dans les trois frameworks.
+
+| Dossier | Contenu |
+| --- | --- |
+| [`j2/tp-kanban/react`](j2/tp-kanban/react) | Le TP Kanban en React |
+| [`j2/tp-kanban/vue`](j2/tp-kanban/vue) | Le TP Kanban en Vue |
+| [`j2/tp-kanban/angular`](j2/tp-kanban/angular) | Le TP Kanban en Angular |
+
+Chaque étape est publiée au fur et à mesure, avec un commit par étape et par framework : l'historique Git permet de voir ce qui change d'une étape à l'autre. Les bonus ne sont pas corrigés.
+
 ## Lancer une correction
 
 Les dossiers avec un `package.json` utilisent Vite :
@@ -19,5 +31,7 @@ cd j1/tp-entrainement
 npm install
 npm run dev
 ```
+
+Pour Angular, la commande est `npm start` au lieu de `npm run dev`.
 
 Le compte à rebours n'a pas besoin d'installation : ouvrez `index.html` avec un petit serveur local, par exemple `npx vite` dans le dossier.

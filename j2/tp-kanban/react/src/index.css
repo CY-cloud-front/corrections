@@ -1,0 +1,33 @@
+:root {
+  --bg: #f6f4ef;
+  --surface: #ffffff;
+  --column: #ecebe6;
+  --border: #dddad3;
+  --text: #1b1d23;
+  --muted: #5c6070;
+  --accent: #b4410f;
+
+  font-family: system-ui, sans-serif;
+  line-height: 1.4;
+  color: var(--text);
+  background: var(--bg);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 2rem;
+}
+
+h1 {
+  margin: 0 0 1.5rem;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
