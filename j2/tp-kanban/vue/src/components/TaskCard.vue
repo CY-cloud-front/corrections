@@ -4,11 +4,15 @@ defineProps({
 })
 
 // move receives -1 for the previous column, 1 for the next one
-const emit = defineEmits(['move'])
+const emit = defineEmits(['move', 'remove'])
 </script>
 
 <template>
-  <article class="card">
+  <article
+    class="card"
+    draggable="true"
+    @dragstart="$event.dataTransfer.setData('text/plain', String(task.id))"
+  >
     <h3 class="title">{{ task.title }}</h3>
     <div class="meta">
       <span v-if="task.tag" :class="['tag', task.tag.toLowerCase()]">{{ task.tag }}</span>
@@ -17,13 +21,14 @@ const emit = defineEmits(['move'])
     <div class="actions">
       <button
         v-if="task.status !== 'todo'"
-        class="move"
+        class="move prev"
         type="button"
         aria-label="Déplacer vers la colonne précédente"
         @click="emit('move', -1)"
       >
         ←
       </button>
+      <button class="remove" type="button" @click="emit('remove')">Supprimer</button>
       <button
         v-if="task.status !== 'done'"
         class="move next"
@@ -46,6 +51,7 @@ const emit = defineEmits(['move'])
   border: 1px solid var(--border);
   border-radius: 12px;
   background: var(--surface);
+  cursor: grab;
 }
 
 .title {
@@ -72,7 +78,25 @@ const emit = defineEmits(['move'])
 }
 
 .actions {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+}
+
+.prev {
+  grid-column: 1;
+  justify-self: start;
+}
+
+.remove {
+  grid-column: 2;
+  padding: 0;
+  border: none;
+  font-size: 0.8rem;
+  text-decoration: underline;
+  color: var(--muted);
+  background: none;
+  cursor: pointer;
 }
 
 .move {
@@ -84,7 +108,8 @@ const emit = defineEmits(['move'])
 }
 
 .next {
-  margin-left: auto;
+  grid-column: 3;
+  justify-self: end;
 }
 
 .design {

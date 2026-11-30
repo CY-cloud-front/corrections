@@ -52,6 +52,14 @@ function moveTask(id, direction) {
     return { ...task, status: next }
   })
 }
+
+function setStatus(id, status) {
+  tasks.value = tasks.value.map((task) => (task.id === id ? { ...task, status } : task))
+}
+
+function removeTask(id) {
+  tasks.value = tasks.value.filter((task) => task.id !== id)
+}
 </script>
 
 <template>
@@ -79,6 +87,8 @@ function moveTask(id, direction) {
       :with-form="column.status === 'todo'"
       @add="addTask"
       @move="moveTask"
+      @remove="removeTask"
+      @drop-task="(id) => setStatus(id, column.status)"
     />
   </div>
 </template>

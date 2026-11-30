@@ -9,11 +9,16 @@ defineProps({
 })
 
 // The column only passes the events on to its parent
-const emit = defineEmits(['add', 'move'])
+const emit = defineEmits(['add', 'move', 'remove', 'drop-task'])
+
+// The browser only allows a drop where dragover is cancelled (@dragover.prevent)
+function handleDrop(event) {
+  emit('drop-task', Number(event.dataTransfer.getData('text/plain')))
+}
 </script>
 
 <template>
-  <section class="column">
+  <section class="column" @dragover.prevent @drop.prevent="handleDrop">
     <header class="header">
       <h2 class="name">{{ title }}</h2>
       <span class="count">{{ tasks.length }}</span>
@@ -22,7 +27,11 @@ const emit = defineEmits(['add', 'move'])
     <p v-if="tasks.length === 0" class="empty">Aucune tâche</p>
     <ul v-else class="list">
       <li v-for="task in tasks" :key="task.id">
-        <TaskCard :task="task" @move="emit('move', task.id, $event)" />
+        <TaskCard
+          :task="task"
+          @move="emit('move', task.id, $event)"
+          @remove="emit('remove', task.id)"
+        />
       </li>
     </ul>
   </section>
