@@ -1,9 +1,10 @@
-import { Component, input } from '@angular/core';
+import { Component, input, output } from '@angular/core';
 import { Task } from '../data/tasks';
+import { AddTaskForm } from '../add-task-form/add-task-form';
 import { TaskCard } from '../task-card/task-card';
 
 @Component({
-  imports: [TaskCard],
+  imports: [AddTaskForm, TaskCard],
   selector: 'app-task-column',
   styleUrl: './task-column.css',
   templateUrl: './task-column.html',
@@ -11,4 +12,8 @@ import { TaskCard } from '../task-card/task-card';
 export class TaskColumn {
   title = input.required<string>();
   tasks = input.required<Task[]>();
+  withForm = input(false);
+
+  // The column only passes the new title on to its parent
+  add = output<string>();
 }

@@ -3,6 +3,9 @@
     <h2 class="name">{{ title() }}</h2>
     <span class="count">{{ tasks().length }}</span>
   </header>
+  @if (withForm()) {
+    <app-add-task-form (add)="add.emit($event)" />
+  }
   <ul class="list">
     @for (task of tasks(); track task.id) {
       <li><app-task-card [task]="task" /></li>

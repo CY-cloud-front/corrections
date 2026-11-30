@@ -1,0 +1,11 @@
+<div class="form">
+  <input
+    #field
+    class="input"
+    aria-label="Nouvelle tâche"
+    placeholder="Nouvelle tâche"
+    [value]="title()"
+    (input)="title.set(field.value)"
+  />
+  <button class="button" type="button" (click)="handleAdd()">Ajouter</button>
+</div>

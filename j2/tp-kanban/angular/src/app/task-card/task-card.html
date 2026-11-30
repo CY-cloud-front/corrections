@@ -1,7 +1,11 @@
 <article class="card">
   <h3 class="title">{{ task().title }}</h3>
   <div class="meta">
-    <span class="tag">{{ task().tag }}</span>
-    <span>{{ task().assignee }}</span>
+    @if (task().tag) {
+      <span class="tag">{{ task().tag }}</span>
+    }
+    @if (task().assignee) {
+      <span>{{ task().assignee }}</span>
+    }
   </div>
 </article>

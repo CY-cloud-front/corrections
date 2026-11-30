@@ -1,6 +1,11 @@
 <h1>Kanban</h1>
 <div class="board">
   @for (column of columns(); track column.status) {
-    <app-task-column [title]="column.title" [tasks]="column.tasks" />
+    <app-task-column
+      [title]="column.title"
+      [tasks]="column.tasks"
+      [withForm]="column.status === 'todo'"
+      (add)="addTask($event)"
+    />
   }
 </div>

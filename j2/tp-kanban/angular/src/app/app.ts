@@ -24,4 +24,9 @@ export class App {
       tasks: this.tasks().filter((task) => task.status === column.status),
     })),
   );
+
+  protected addTask(title: string) {
+    const newTask: Task = { id: Date.now(), title, tag: '', assignee: '', status: 'todo' };
+    this.tasks.update((tasks) => [...tasks, newTask]);
+  }
 }
