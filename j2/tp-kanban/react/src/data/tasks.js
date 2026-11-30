@@ -7,3 +7,7 @@ export const tasks = [
   { id: 6, title: 'Choix des couleurs', tag: 'Design', assignee: 'Lina', status: 'done' },
   { id: 7, title: 'Page de connexion', tag: 'Front', assignee: 'Ada', status: 'done' },
 ]
+
+// Choices offered by the form and the filter
+export const tags = ['Design', 'Front', 'Back', 'Bug']
+export const people = ['Ada', 'Lina', 'Malik']

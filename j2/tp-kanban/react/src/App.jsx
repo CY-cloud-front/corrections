@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { tasks as initialTasks } from './data/tasks'
+import { tags, tasks as initialTasks } from './data/tasks'
 import { Column } from './components/Column'
 import styles from './App.module.css'
 
@@ -8,8 +8,6 @@ const columns = [
   { status: 'doing', title: 'En cours' },
   { status: 'done', title: 'Fait' },
 ]
-
-const tags = ['Design', 'Front', 'Back', 'Bug']
 
 function summary(total, done) {
   const tasksLabel = total > 1 ? 'tâches' : 'tâche'
@@ -35,8 +33,9 @@ function App() {
       task.title.toLowerCase().includes(search.toLowerCase()) && (tag === '' || task.tag === tag),
   )
 
-  function addTask(title) {
-    const newTask = { id: Date.now(), title, tag: '', assignee: '', status: 'todo' }
+  // fields holds the title, tag and assignee chosen in the form
+  function addTask(fields) {
+    const newTask = { id: Date.now(), ...fields, status: 'todo' }
     setTasks([...tasks, newTask])
   }
 
