@@ -62,4 +62,12 @@ export class App {
       }),
     );
   }
+
+  protected setStatus(id: number, status: Status) {
+    this.tasks.update((tasks) => tasks.map((task) => (task.id === id ? { ...task, status } : task)));
+  }
+
+  protected removeTask(id: number) {
+    this.tasks.update((tasks) => tasks.filter((task) => task.id !== id));
+  }
 }

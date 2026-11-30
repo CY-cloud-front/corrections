@@ -1,4 +1,4 @@
-<section class="column">
+<section class="column" (dragover)="$event.preventDefault()" (drop)="handleDrop($event)">
   <header class="header">
     <h2 class="name">{{ title() }}</h2>
     <span class="count">{{ tasks().length }}</span>
@@ -12,7 +12,11 @@
     <ul class="list">
       @for (task of tasks(); track task.id) {
         <li>
-          <app-task-card [task]="task" (move)="move.emit({ id: task.id, direction: $event })" />
+          <app-task-card
+            [task]="task"
+            (move)="move.emit({ id: task.id, direction: $event })"
+            (remove)="remove.emit(task.id)"
+          />
         </li>
       }
     </ul>

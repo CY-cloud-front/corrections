@@ -11,4 +11,5 @@ export class TaskCard {
 
   // -1 for the previous column, 1 for the next one
   move = output<number>();
+  remove = output();
 }

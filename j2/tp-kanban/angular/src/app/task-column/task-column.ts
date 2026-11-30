@@ -17,4 +17,12 @@ export class TaskColumn {
   // The column only passes the events on to its parent
   add = output<NewTask>();
   move = output<{ id: number; direction: number }>();
+  remove = output<number>();
+  dropTask = output<number>();
+
+  // The browser only allows a drop where dragover is cancelled
+  protected handleDrop(event: DragEvent) {
+    event.preventDefault();
+    this.dropTask.emit(Number(event.dataTransfer?.getData('text/plain')));
+  }
 }

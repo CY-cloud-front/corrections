@@ -31,6 +31,8 @@
       [withForm]="column.status === 'todo'"
       (add)="addTask($event)"
       (move)="moveTask($event)"
+      (remove)="removeTask($event)"
+      (dropTask)="setStatus($event, column.status)"
     />
   }
 </div>
