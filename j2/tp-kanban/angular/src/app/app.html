@@ -22,6 +22,7 @@
       <option [value]="tagName">{{ tagName }}</option>
     }
   </select>
+  <button class="reset" type="button" (click)="resetFilters()">Réinitialiser</button>
 </div>
 <div class="board">
   @for (column of columns(); track column.status) {

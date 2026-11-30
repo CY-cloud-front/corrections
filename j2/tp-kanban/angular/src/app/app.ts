@@ -1,4 +1,4 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, computed, effect, signal } from '@angular/core';
 import { NewTask, Status, Task, tags, tasks as initialTasks } from './data/tasks';
 import { TaskColumn } from './task-column/task-column';
 
@@ -7,6 +7,18 @@ const statuses: { status: Status; title: string }[] = [
   { status: 'doing', title: 'En cours' },
   { status: 'done', title: 'Fait' },
 ];
+
+const storageKey = 'kanban-tasks';
+
+// Saved tasks if there are any, the starting tasks otherwise
+function loadTasks(): Task[] {
+  try {
+    const saved = localStorage.getItem(storageKey);
+    return saved ? JSON.parse(saved) : initialTasks;
+  } catch {
+    return initialTasks;
+  }
+}
 
 @Component({
   imports: [TaskColumn],
@@ -17,9 +29,14 @@ const statuses: { status: Status; title: string }[] = [
 export class App {
   protected readonly tags = tags;
 
-  protected readonly tasks = signal<Task[]>(initialTasks);
+  protected readonly tasks = signal<Task[]>(loadTasks());
   protected readonly search = signal('');
   protected readonly tag = signal('');
+
+  // Runs again each time the tasks change
+  private readonly saveTasks = effect(() => {
+    localStorage.setItem(storageKey, JSON.stringify(this.tasks()));
+  });
 
   // Derived from the signals, never stored
   protected readonly visibleTasks = computed(() =>
@@ -61,6 +78,11 @@ export class App {
         return { ...task, status: next };
       }),
     );
+  }
+
+  protected resetFilters() {
+    this.search.set('');
+    this.tag.set('');
   }
 
   protected setStatus(id: number, status: Status) {
