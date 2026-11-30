@@ -1,5 +1,5 @@
 import { Component, computed, signal } from '@angular/core';
-import { Status, Task, tasks as initialTasks } from './data/tasks';
+import { NewTask, Status, Task, tags, tasks as initialTasks } from './data/tasks';
 import { TaskColumn } from './task-column/task-column';
 
 const statuses: { status: Status; title: string }[] = [
@@ -7,8 +7,6 @@ const statuses: { status: Status; title: string }[] = [
   { status: 'doing', title: 'En cours' },
   { status: 'done', title: 'Fait' },
 ];
-
-const tags = ['Design', 'Front', 'Back', 'Bug'];
 
 @Component({
   imports: [TaskColumn],
@@ -49,8 +47,8 @@ export class App {
     return `${total} ${total > 1 ? 'tâches' : 'tâche'}, dont ${done} ${done > 1 ? 'terminées' : 'terminée'}`;
   });
 
-  protected addTask(title: string) {
-    const newTask: Task = { id: Date.now(), title, tag: '', assignee: '', status: 'todo' };
+  protected addTask(fields: NewTask) {
+    const newTask: Task = { id: Date.now(), ...fields, status: 'todo' };
     this.tasks.update((tasks) => [...tasks, newTask]);
   }
 

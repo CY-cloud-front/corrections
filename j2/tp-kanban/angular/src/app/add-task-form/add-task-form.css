@@ -1,15 +1,20 @@
 .form {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 0.5rem;
 }
 
-.input {
-  flex: 1;
+.field {
   min-width: 0;
   padding: 0.4rem 0.6rem;
   border: 1px solid var(--border);
   border-radius: 8px;
   background: var(--surface);
+}
+
+.title,
+.button {
+  grid-column: 1 / -1;
 }
 
 .button {
@@ -20,4 +25,9 @@
   color: #ffffff;
   background: var(--accent);
   cursor: pointer;
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }

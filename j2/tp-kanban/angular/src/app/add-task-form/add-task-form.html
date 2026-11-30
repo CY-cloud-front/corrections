@@ -1,11 +1,35 @@
-<div class="form">
+<form class="form" (submit)="handleSubmit($event)">
   <input
-    #field
-    class="input"
+    #titleInput
+    class="field title"
     aria-label="Nouvelle tâche"
     placeholder="Nouvelle tâche"
     [value]="title()"
-    (input)="title.set(field.value)"
+    (input)="title.set(titleInput.value)"
   />
-  <button class="button" type="button" (click)="handleAdd()">Ajouter</button>
-</div>
+  <select
+    #tagField
+    class="field"
+    aria-label="Étiquette"
+    [value]="tag()"
+    (change)="tag.set(tagField.value)"
+  >
+    <option value="">Sans étiquette</option>
+    @for (tagName of tags; track tagName) {
+      <option [value]="tagName">{{ tagName }}</option>
+    }
+  </select>
+  <select
+    #assigneeField
+    class="field"
+    aria-label="Personne assignée"
+    [value]="assignee()"
+    (change)="assignee.set(assigneeField.value)"
+  >
+    <option value="">Non assignée</option>
+    @for (person of people; track person) {
+      <option [value]="person">{{ person }}</option>
+    }
+  </select>
+  <button class="button" type="submit" [disabled]="!title().trim()">Ajouter</button>
+</form>

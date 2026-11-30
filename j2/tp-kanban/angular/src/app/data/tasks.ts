@@ -17,3 +17,10 @@ export const tasks: Task[] = [
   { id: 6, title: 'Choix des couleurs', tag: 'Design', assignee: 'Lina', status: 'done' },
   { id: 7, title: 'Page de connexion', tag: 'Front', assignee: 'Ada', status: 'done' },
 ];
+
+// Choices offered by the form and the filter
+export const tags = ['Design', 'Front', 'Back', 'Bug'];
+export const people = ['Ada', 'Lina', 'Malik'];
+
+// What the form sends to create a task
+export type NewTask = Pick<Task, 'title' | 'tag' | 'assignee'>;
