@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { tags, tasks as initialTasks } from './data/tasks'
 import { Column } from './components/Column'
 import styles from './App.module.css'
@@ -8,6 +8,18 @@ const columns = [
   { status: 'doing', title: 'En cours' },
   { status: 'done', title: 'Fait' },
 ]
+
+const storageKey = 'kanban-tasks'
+
+// Saved tasks if there are any, the starting tasks otherwise
+function loadTasks() {
+  try {
+    const saved = localStorage.getItem(storageKey)
+    return saved ? JSON.parse(saved) : initialTasks
+  } catch {
+    return initialTasks
+  }
+}
 
 function summary(total, done) {
   const tasksLabel = total > 1 ? 'tâches' : 'tâche'
@@ -23,9 +35,13 @@ function tasksOfColumn(tasks, status) {
 }
 
 function App() {
-  const [tasks, setTasks] = useState(initialTasks)
+  const [tasks, setTasks] = useState(loadTasks)
   const [search, setSearch] = useState('')
   const [tag, setTag] = useState('')
+
+  useEffect(() => {
+    localStorage.setItem(storageKey, JSON.stringify(tasks))
+  }, [tasks])
 
   // Derived from the state on each render, never stored
   const visibleTasks = tasks.filter(
@@ -86,6 +102,16 @@ function App() {
             </option>
           ))}
         </select>
+        <button
+          className={styles.reset}
+          type="button"
+          onClick={() => {
+            setSearch('')
+            setTag('')
+          }}
+        >
+          Réinitialiser
+        </button>
       </div>
       <div className={styles.board}>
         {columns.map((column) => (
