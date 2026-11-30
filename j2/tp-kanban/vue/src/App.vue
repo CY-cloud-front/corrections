@@ -18,6 +18,10 @@ const columns = computed(() =>
     tasks: tasks.value.filter((task) => task.status === column.status),
   })),
 )
+
+function addTask(title) {
+  tasks.value.push({ id: Date.now(), title, tag: '', assignee: '', status: 'todo' })
+}
 </script>
 
 <template>
@@ -28,6 +32,8 @@ const columns = computed(() =>
       :key="column.status"
       :title="column.title"
       :tasks="column.tasks"
+      :with-form="column.status === 'todo'"
+      @add="addTask"
     />
   </div>
 </template>

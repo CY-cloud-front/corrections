@@ -1,10 +1,15 @@
 <script setup>
 import TaskCard from './TaskCard.vue'
+import AddTaskForm from './AddTaskForm.vue'
 
 defineProps({
   title: { type: String, required: true },
   tasks: { type: Array, required: true },
+  withForm: { type: Boolean, default: false },
 })
+
+// The column only passes the new title on to its parent
+const emit = defineEmits(['add'])
 </script>
 
 <template>
@@ -13,6 +18,7 @@ defineProps({
       <h2 class="name">{{ title }}</h2>
       <span class="count">{{ tasks.length }}</span>
     </header>
+    <AddTaskForm v-if="withForm" @add="emit('add', $event)" />
     <ul class="list">
       <li v-for="task in tasks" :key="task.id">
         <TaskCard :task="task" />

@@ -8,8 +8,8 @@ defineProps({
   <article class="card">
     <h3 class="title">{{ task.title }}</h3>
     <div class="meta">
-      <span class="tag">{{ task.tag }}</span>
-      <span>{{ task.assignee }}</span>
+      <span v-if="task.tag" class="tag">{{ task.tag }}</span>
+      <span v-if="task.assignee">{{ task.assignee }}</span>
     </div>
   </article>
 </template>
