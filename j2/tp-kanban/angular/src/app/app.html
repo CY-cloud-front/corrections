@@ -1,6 +1,6 @@
 <h1>Kanban</h1>
-<div class="cards">
-  <app-task-card [task]="tasks[0]" />
-  <app-task-card [task]="tasks[3]" />
-  <app-task-card [task]="tasks[5]" />
+<div class="board">
+  @for (column of columns(); track column.status) {
+    <app-task-column [title]="column.title" [tasks]="column.tasks" />
+  }
 </div>

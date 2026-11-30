@@ -1,13 +1,27 @@
-import { Component } from '@angular/core';
-import { tasks } from './data/tasks';
-import { TaskCard } from './task-card/task-card';
+import { Component, computed, signal } from '@angular/core';
+import { Status, Task, tasks as initialTasks } from './data/tasks';
+import { TaskColumn } from './task-column/task-column';
+
+const statuses: { status: Status; title: string }[] = [
+  { status: 'todo', title: 'À faire' },
+  { status: 'doing', title: 'En cours' },
+  { status: 'done', title: 'Fait' },
+];
 
 @Component({
-  imports: [TaskCard],
+  imports: [TaskColumn],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
 })
 export class App {
-  protected readonly tasks = tasks;
+  protected readonly tasks = signal<Task[]>(initialTasks);
+
+  // Each column gets only the tasks of its status
+  protected readonly columns = computed(() =>
+    statuses.map((column) => ({
+      ...column,
+      tasks: this.tasks().filter((task) => task.status === column.status),
+    })),
+  );
 }
