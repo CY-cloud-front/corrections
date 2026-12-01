@@ -1,4 +1,4 @@
-import { LitElement, css, html } from 'lit';
+import { LitElement, css, html, type PropertyValues } from 'lit';
 import {
   tags,
   tasks as initialTasks,
@@ -14,6 +14,18 @@ const columns: { status: Status; title: string }[] = [
   { status: 'doing', title: 'En cours' },
   { status: 'done', title: 'Fait' },
 ];
+
+const storageKey = 'kanban-tasks';
+
+// Saved tasks if there are any, the starting tasks otherwise
+function loadTasks(): Task[] {
+  try {
+    const saved = localStorage.getItem(storageKey);
+    return saved ? JSON.parse(saved) : initialTasks;
+  } catch {
+    return initialTasks;
+  }
+}
 
 function summary(total: number, done: number) {
   const tasksLabel = total > 1 ? 'tâches' : 'tâche';
@@ -42,12 +54,24 @@ export class KanbanApp extends LitElement {
 
   constructor() {
     super();
-    this.tasks = initialTasks;
+    this.tasks = loadTasks();
     this.search = '';
     this.tag = '';
   }
 
   // fields holds the title, tag and assignee chosen in the form
+  // Called after each render: save the tasks when they have changed
+  updated(changed: PropertyValues<this>) {
+    if (changed.has('tasks')) {
+      localStorage.setItem(storageKey, JSON.stringify(this.tasks));
+    }
+  }
+
+  resetFilters() {
+    this.search = '';
+    this.tag = '';
+  }
+
   addTask(fields: NewTask) {
     const newTask: Task = { id: Date.now(), ...fields, status: 'todo' };
     // A new array: Lit only re-renders when the property gets a new value
@@ -102,6 +126,7 @@ export class KanbanApp extends LitElement {
           <option value="">Toutes</option>
           ${tags.map((tagName) => html`<option value=${tagName}>${tagName}</option>`)}
         </select>
+        <button class="reset" type="button" @click=${this.resetFilters}>Réinitialiser</button>
       </div>
       <div class="board">
         ${columns.map(
@@ -151,6 +176,15 @@ export class KanbanApp extends LitElement {
       border-radius: 8px;
       font: inherit;
       background: var(--surface);
+    }
+
+    .reset {
+      padding: 0.4rem 0.8rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font: inherit;
+      background: var(--surface);
+      cursor: pointer;
     }
 
     .summary {
