@@ -10,6 +10,19 @@ const columns: { status: Status; title: string }[] = [
 
 const tags = ['Design', 'Front', 'Back', 'Bug'];
 
+function summary(total: number, done: number) {
+  const tasksLabel = total > 1 ? 'tâches' : 'tâche';
+  const doneLabel = done > 1 ? 'terminées' : 'terminée';
+  return `${total} ${tasksLabel}, dont ${done} ${doneLabel}`;
+}
+
+// filter already returns a new array, so sorting it leaves the tasks untouched
+function tasksOfColumn(tasks: Task[], status: Status) {
+  return tasks
+    .filter((task) => task.status === status)
+    .sort((a, b) => a.title.localeCompare(b.title, 'fr'));
+}
+
 export class KanbanApp extends LitElement {
   // state: true makes the property reactive without exposing it as an attribute
   static properties = {
@@ -54,6 +67,9 @@ export class KanbanApp extends LitElement {
 
     return html`
       <h1>Kanban</h1>
+      <p class="summary">
+        ${summary(this.tasks.length, this.tasks.filter((task) => task.status === 'done').length)}
+      </p>
       <div class="filters">
         <input
           class="field"
@@ -78,7 +94,7 @@ export class KanbanApp extends LitElement {
           (column) => html`
             <task-column
               heading=${column.title}
-              .tasks=${visibleTasks.filter((task) => task.status === column.status)}
+              .tasks=${tasksOfColumn(visibleTasks, column.status)}
               ?with-form=${column.status === 'todo'}
               @add-task=${(event: CustomEvent<string>) => this.addTask(event.detail)}
               @move-task=${(event: CustomEvent<MoveDetail>) => this.moveTask(event.detail)}
@@ -119,6 +135,11 @@ export class KanbanApp extends LitElement {
       border-radius: 8px;
       font: inherit;
       background: var(--surface);
+    }
+
+    .summary {
+      margin: -1rem 0 1.5rem;
+      color: var(--muted);
     }
   `;
 }
