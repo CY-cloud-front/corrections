@@ -63,6 +63,14 @@ export class KanbanApp extends LitElement {
     });
   }
 
+  setStatus(id: number, status: Status) {
+    this.tasks = this.tasks.map((task) => (task.id === id ? { ...task, status } : task));
+  }
+
+  removeTask(id: number) {
+    this.tasks = this.tasks.filter((task) => task.id !== id);
+  }
+
   render() {
     // Derived from the state on each render, never stored
     const visibleTasks = this.tasks.filter(
@@ -104,6 +112,8 @@ export class KanbanApp extends LitElement {
               ?with-form=${column.status === 'todo'}
               @add-task=${(event: CustomEvent<NewTask>) => this.addTask(event.detail)}
               @move-task=${(event: CustomEvent<MoveDetail>) => this.moveTask(event.detail)}
+              @remove-task=${(event: CustomEvent<number>) => this.removeTask(event.detail)}
+              @drop-task=${(event: CustomEvent<number>) => this.setStatus(event.detail, column.status)}
             ></task-column>
           `,
         )}

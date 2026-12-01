@@ -20,9 +20,20 @@ export class TaskCard extends LitElement {
     );
   }
 
+  remove() {
+    this.dispatchEvent(
+      new CustomEvent<number>('remove-task', { detail: this.task.id, bubbles: true, composed: true }),
+    );
+  }
+
+  // The id travels with the drag, the column reads it on drop
+  handleDragStart(event: DragEvent) {
+    event.dataTransfer?.setData('text/plain', String(this.task.id));
+  }
+
   render() {
     return html`
-      <article class="card">
+      <article class="card" draggable="true" @dragstart=${this.handleDragStart}>
         <h3 class="title">${this.task.title}</h3>
         <div class="meta">
           ${this.task.tag
@@ -36,7 +47,7 @@ export class TaskCard extends LitElement {
           ${this.task.status !== 'todo'
             ? html`
                 <button
-                  class="move"
+                  class="move prev"
                   type="button"
                   aria-label="Déplacer vers la colonne précédente"
                   @click=${() => this.move(-1)}
@@ -45,6 +56,7 @@ export class TaskCard extends LitElement {
                 </button>
               `
             : nothing}
+          <button class="remove" type="button" @click=${this.remove}>Supprimer</button>
           ${this.task.status !== 'done'
             ? html`
                 <button
@@ -71,6 +83,7 @@ export class TaskCard extends LitElement {
       border: 1px solid var(--border);
       border-radius: 12px;
       background: var(--surface);
+      cursor: grab;
     }
 
     .title {
@@ -97,7 +110,26 @@ export class TaskCard extends LitElement {
     }
 
     .actions {
-      display: flex;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+    }
+
+    .prev {
+      grid-column: 1;
+      justify-self: start;
+    }
+
+    .remove {
+      grid-column: 2;
+      padding: 0;
+      border: none;
+      font: inherit;
+      font-size: 0.8rem;
+      text-decoration: underline;
+      color: var(--muted);
+      background: none;
+      cursor: pointer;
     }
 
     .move {
@@ -110,7 +142,8 @@ export class TaskCard extends LitElement {
     }
 
     .next {
-      margin-left: auto;
+      grid-column: 3;
+      justify-self: end;
     }
 
     .design {

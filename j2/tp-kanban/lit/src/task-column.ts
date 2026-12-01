@@ -24,9 +24,21 @@ export class TaskColumn extends LitElement {
     this.withForm = false;
   }
 
+  // The browser only allows a drop where dragover is cancelled
+  handleDrop(event: DragEvent) {
+    event.preventDefault();
+    const id = Number(event.dataTransfer?.getData('text/plain'));
+    // The app listens on this column and knows its status
+    this.dispatchEvent(new CustomEvent<number>('drop-task', { detail: id }));
+  }
+
   render() {
     return html`
-      <section class="column">
+      <section
+        class="column"
+        @dragover=${(event: DragEvent) => event.preventDefault()}
+        @drop=${this.handleDrop}
+      >
         <header class="header">
           <h2 class="name">${this.heading}</h2>
           <span class="count">${this.tasks.length}</span>
