@@ -25,8 +25,12 @@ export class TaskCard extends LitElement {
       <article class="card">
         <h3 class="title">${this.task.title}</h3>
         <div class="meta">
-          ${this.task.tag ? html`<span class="tag">${this.task.tag}</span>` : nothing}
-          ${this.task.assignee ? html`<span>${this.task.assignee}</span>` : nothing}
+          ${this.task.tag
+            ? html`<span class="tag ${this.task.tag.toLowerCase()}">${this.task.tag}</span>`
+            : nothing}
+          <span class=${this.task.assignee ? '' : 'unassigned'}>
+            ${this.task.assignee || 'Non assignée'}
+          </span>
         </div>
         <div class="actions">
           ${this.task.status !== 'todo'
@@ -107,6 +111,30 @@ export class TaskCard extends LitElement {
 
     .next {
       margin-left: auto;
+    }
+
+    .design {
+      color: #1f3f8f;
+      background: #e3eafb;
+    }
+
+    .front {
+      color: #245a2e;
+      background: #e5f1e4;
+    }
+
+    .back {
+      color: #704b80;
+      background: #f0e4f4;
+    }
+
+    .bug {
+      color: #8a310b;
+      background: #fbe6dd;
+    }
+
+    .unassigned {
+      font-style: italic;
     }
   `;
 }
