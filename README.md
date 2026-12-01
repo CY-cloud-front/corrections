@@ -19,6 +19,7 @@ Le TP évolutif : un tableau Kanban, étape par étape, dans les trois framework
 | [`j2/tp-kanban/react`](j2/tp-kanban/react) | Le TP Kanban en React |
 | [`j2/tp-kanban/vue`](j2/tp-kanban/vue) | Le TP Kanban en Vue |
 | [`j2/tp-kanban/angular`](j2/tp-kanban/angular) | Le TP Kanban en Angular |
+| [`j2/tp-kanban/lit`](j2/tp-kanban/lit) | Le TP Kanban en Lit, en plus des trois frameworks |
 
 Chaque étape est publiée au fur et à mesure, avec un commit par étape et par framework : l'historique Git permet de voir ce qui change d'une étape à l'autre. Les bonus ne sont pas corrigés.
 
