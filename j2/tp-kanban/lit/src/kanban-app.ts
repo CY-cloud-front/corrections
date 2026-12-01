@@ -1,5 +1,12 @@
 import { LitElement, css, html } from 'lit';
-import { tasks as initialTasks, type MoveDetail, type Status, type Task } from './data/tasks.ts';
+import {
+  tags,
+  tasks as initialTasks,
+  type MoveDetail,
+  type NewTask,
+  type Status,
+  type Task,
+} from './data/tasks.ts';
 import './task-column.ts';
 
 const columns: { status: Status; title: string }[] = [
@@ -7,8 +14,6 @@ const columns: { status: Status; title: string }[] = [
   { status: 'doing', title: 'En cours' },
   { status: 'done', title: 'Fait' },
 ];
-
-const tags = ['Design', 'Front', 'Back', 'Bug'];
 
 function summary(total: number, done: number) {
   const tasksLabel = total > 1 ? 'tâches' : 'tâche';
@@ -42,8 +47,9 @@ export class KanbanApp extends LitElement {
     this.tag = '';
   }
 
-  addTask(title: string) {
-    const newTask: Task = { id: Date.now(), title, tag: '', assignee: '', status: 'todo' };
+  // fields holds the title, tag and assignee chosen in the form
+  addTask(fields: NewTask) {
+    const newTask: Task = { id: Date.now(), ...fields, status: 'todo' };
     // A new array: Lit only re-renders when the property gets a new value
     this.tasks = [...this.tasks, newTask];
   }
@@ -96,7 +102,7 @@ export class KanbanApp extends LitElement {
               heading=${column.title}
               .tasks=${tasksOfColumn(visibleTasks, column.status)}
               ?with-form=${column.status === 'todo'}
-              @add-task=${(event: CustomEvent<string>) => this.addTask(event.detail)}
+              @add-task=${(event: CustomEvent<NewTask>) => this.addTask(event.detail)}
               @move-task=${(event: CustomEvent<MoveDetail>) => this.moveTask(event.detail)}
             ></task-column>
           `,
