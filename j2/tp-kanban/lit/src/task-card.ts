@@ -1,4 +1,4 @@
-import { LitElement, css, html } from 'lit';
+import { LitElement, css, html, nothing } from 'lit';
 import type { Task } from './data/tasks.ts';
 
 export class TaskCard extends LitElement {
@@ -14,8 +14,8 @@ export class TaskCard extends LitElement {
       <article class="card">
         <h3 class="title">${this.task.title}</h3>
         <div class="meta">
-          <span class="tag">${this.task.tag}</span>
-          <span>${this.task.assignee}</span>
+          ${this.task.tag ? html`<span class="tag">${this.task.tag}</span>` : nothing}
+          ${this.task.assignee ? html`<span>${this.task.assignee}</span>` : nothing}
         </div>
       </article>
     `;

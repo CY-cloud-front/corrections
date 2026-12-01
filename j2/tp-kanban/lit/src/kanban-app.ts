@@ -1,5 +1,5 @@
 import { LitElement, css, html } from 'lit';
-import { tasks, type Status } from './data/tasks.ts';
+import { tasks as initialTasks, type Status, type Task } from './data/tasks.ts';
 import './task-column.ts';
 
 const columns: { status: Status; title: string }[] = [
@@ -9,6 +9,24 @@ const columns: { status: Status; title: string }[] = [
 ];
 
 export class KanbanApp extends LitElement {
+  // state: true makes the property reactive without exposing it as an attribute
+  static properties = {
+    tasks: { state: true },
+  };
+
+  declare tasks: Task[];
+
+  constructor() {
+    super();
+    this.tasks = initialTasks;
+  }
+
+  addTask(title: string) {
+    const newTask: Task = { id: Date.now(), title, tag: '', assignee: '', status: 'todo' };
+    // A new array: Lit only re-renders when the property gets a new value
+    this.tasks = [...this.tasks, newTask];
+  }
+
   render() {
     return html`
       <h1>Kanban</h1>
@@ -17,7 +35,9 @@ export class KanbanApp extends LitElement {
           (column) => html`
             <task-column
               heading=${column.title}
-              .tasks=${tasks.filter((task) => task.status === column.status)}
+              .tasks=${this.tasks.filter((task) => task.status === column.status)}
+              ?with-form=${column.status === 'todo'}
+              @add-task=${(event: CustomEvent<string>) => this.addTask(event.detail)}
             ></task-column>
           `,
         )}

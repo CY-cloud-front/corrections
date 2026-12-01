@@ -1,22 +1,27 @@
-import { LitElement, css, html } from 'lit';
+import { LitElement, css, html, nothing } from 'lit';
 import { repeat } from 'lit/directives/repeat.js';
 import type { Task } from './data/tasks.ts';
 import './task-card.ts';
+import './add-task-form.ts';
 
 export class TaskColumn extends LitElement {
   // Not "title": every HTML element already has a title attribute, shown as a tooltip
   static properties = {
     heading: { type: String },
     tasks: { attribute: false },
+    // Only the "À faire" column shows the form
+    withForm: { type: Boolean, attribute: 'with-form' },
   };
 
   declare heading: string;
   declare tasks: Task[];
+  declare withForm: boolean;
 
   constructor() {
     super();
     this.heading = '';
     this.tasks = [];
+    this.withForm = false;
   }
 
   render() {
@@ -26,6 +31,7 @@ export class TaskColumn extends LitElement {
           <h2 class="name">${this.heading}</h2>
           <span class="count">${this.tasks.length}</span>
         </header>
+        ${this.withForm ? html`<add-task-form></add-task-form>` : nothing}
         <ul class="list">
           ${repeat(
             this.tasks,
