@@ -32,14 +32,18 @@ export class TaskColumn extends LitElement {
           <span class="count">${this.tasks.length}</span>
         </header>
         ${this.withForm ? html`<add-task-form></add-task-form>` : nothing}
-        <ul class="list">
-          ${repeat(
-            this.tasks,
-            // The key: Lit follows each card by its id when the list changes
-            (task) => task.id,
-            (task) => html`<li><task-card .task=${task}></task-card></li>`,
-          )}
-        </ul>
+        ${this.tasks.length === 0
+          ? html`<p class="empty">Aucune tâche</p>`
+          : html`
+              <ul class="list">
+                ${repeat(
+                  this.tasks,
+                  // The key: Lit follows each card by its id when the list changes
+                  (task) => task.id,
+                  (task) => html`<li><task-card .task=${task}></task-card></li>`,
+                )}
+              </ul>
+            `}
       </section>
     `;
   }
@@ -77,6 +81,12 @@ export class TaskColumn extends LitElement {
       margin: 0;
       padding: 0;
       list-style: none;
+    }
+
+    .empty {
+      margin: 0;
+      font-style: italic;
+      color: var(--muted);
     }
   `;
 }

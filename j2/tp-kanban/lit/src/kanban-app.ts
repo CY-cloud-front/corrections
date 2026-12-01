@@ -8,17 +8,25 @@ const columns: { status: Status; title: string }[] = [
   { status: 'done', title: 'Fait' },
 ];
 
+const tags = ['Design', 'Front', 'Back', 'Bug'];
+
 export class KanbanApp extends LitElement {
   // state: true makes the property reactive without exposing it as an attribute
   static properties = {
     tasks: { state: true },
+    search: { state: true },
+    tag: { state: true },
   };
 
   declare tasks: Task[];
+  declare search: string;
+  declare tag: string;
 
   constructor() {
     super();
     this.tasks = initialTasks;
+    this.search = '';
+    this.tag = '';
   }
 
   addTask(title: string) {
@@ -37,14 +45,40 @@ export class KanbanApp extends LitElement {
   }
 
   render() {
+    // Derived from the state on each render, never stored
+    const visibleTasks = this.tasks.filter(
+      (task) =>
+        task.title.toLowerCase().includes(this.search.toLowerCase()) &&
+        (this.tag === '' || task.tag === this.tag),
+    );
+
     return html`
       <h1>Kanban</h1>
+      <div class="filters">
+        <input
+          class="field"
+          type="search"
+          aria-label="Rechercher une tâche"
+          placeholder="Rechercher"
+          .value=${this.search}
+          @input=${(event: Event) => (this.search = (event.target as HTMLInputElement).value)}
+        />
+        <select
+          class="field"
+          aria-label="Filtrer par étiquette"
+          .value=${this.tag}
+          @change=${(event: Event) => (this.tag = (event.target as HTMLSelectElement).value)}
+        >
+          <option value="">Toutes</option>
+          ${tags.map((tagName) => html`<option value=${tagName}>${tagName}</option>`)}
+        </select>
+      </div>
       <div class="board">
         ${columns.map(
           (column) => html`
             <task-column
               heading=${column.title}
-              .tasks=${this.tasks.filter((task) => task.status === column.status)}
+              .tasks=${visibleTasks.filter((task) => task.status === column.status)}
               ?with-form=${column.status === 'todo'}
               @add-task=${(event: CustomEvent<string>) => this.addTask(event.detail)}
               @move-task=${(event: CustomEvent<MoveDetail>) => this.moveTask(event.detail)}
@@ -70,6 +104,21 @@ export class KanbanApp extends LitElement {
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 1rem;
       align-items: start;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .field {
+      padding: 0.4rem 0.6rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font: inherit;
+      background: var(--surface);
     }
   `;
 }
