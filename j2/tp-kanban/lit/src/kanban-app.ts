@@ -1,15 +1,26 @@
 import { LitElement, css, html } from 'lit';
-import { tasks } from './data/tasks.ts';
-import './task-card.ts';
+import { tasks, type Status } from './data/tasks.ts';
+import './task-column.ts';
+
+const columns: { status: Status; title: string }[] = [
+  { status: 'todo', title: 'À faire' },
+  { status: 'doing', title: 'En cours' },
+  { status: 'done', title: 'Fait' },
+];
 
 export class KanbanApp extends LitElement {
   render() {
     return html`
       <h1>Kanban</h1>
-      <div class="cards">
-        <task-card .task=${tasks[0]}></task-card>
-        <task-card .task=${tasks[3]}></task-card>
-        <task-card .task=${tasks[5]}></task-card>
+      <div class="board">
+        ${columns.map(
+          (column) => html`
+            <task-column
+              heading=${column.title}
+              .tasks=${tasks.filter((task) => task.status === column.status)}
+            ></task-column>
+          `,
+        )}
       </div>
     `;
   }
@@ -24,11 +35,11 @@ export class KanbanApp extends LitElement {
       margin: 0 0 1.5rem;
     }
 
-    .cards {
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-      max-width: 20rem;
+    .board {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      align-items: start;
     }
   `;
 }
