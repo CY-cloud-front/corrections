@@ -8,6 +8,9 @@ export type Task = {
   status: Status;
 };
 
+// What a card sends to ask for a move: -1 for the previous column, 1 for the next one
+export type MoveDetail = { id: number; direction: -1 | 1 };
+
 export const tasks: Task[] = [
   { id: 1, title: 'Maquette accueil', tag: 'Design', assignee: 'Lina', status: 'todo' },
   { id: 2, title: 'Formulaire de contact', tag: 'Front', assignee: 'Ada', status: 'todo' },

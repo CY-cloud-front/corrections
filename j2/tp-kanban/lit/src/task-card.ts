@@ -1,5 +1,5 @@
 import { LitElement, css, html, nothing } from 'lit';
-import type { Task } from './data/tasks.ts';
+import type { MoveDetail, Task } from './data/tasks.ts';
 
 export class TaskCard extends LitElement {
   // An object can't be written in an HTML attribute: it is passed with .task=${…}
@@ -9,6 +9,17 @@ export class TaskCard extends LitElement {
 
   declare task: Task;
 
+  // The card doesn't change its status: it asks the app, which owns the tasks
+  move(direction: -1 | 1) {
+    this.dispatchEvent(
+      new CustomEvent<MoveDetail>('move-task', {
+        detail: { id: this.task.id, direction },
+        bubbles: true,
+        composed: true,
+      }),
+    );
+  }
+
   render() {
     return html`
       <article class="card">
@@ -16,6 +27,32 @@ export class TaskCard extends LitElement {
         <div class="meta">
           ${this.task.tag ? html`<span class="tag">${this.task.tag}</span>` : nothing}
           ${this.task.assignee ? html`<span>${this.task.assignee}</span>` : nothing}
+        </div>
+        <div class="actions">
+          ${this.task.status !== 'todo'
+            ? html`
+                <button
+                  class="move"
+                  type="button"
+                  aria-label="Déplacer vers la colonne précédente"
+                  @click=${() => this.move(-1)}
+                >
+                  ←
+                </button>
+              `
+            : nothing}
+          ${this.task.status !== 'done'
+            ? html`
+                <button
+                  class="move next"
+                  type="button"
+                  aria-label="Déplacer vers la colonne suivante"
+                  @click=${() => this.move(1)}
+                >
+                  →
+                </button>
+              `
+            : nothing}
         </div>
       </article>
     `;
@@ -53,6 +90,23 @@ export class TaskCard extends LitElement {
       font-weight: 600;
       color: #1f3f8f;
       background: #e3eafb;
+    }
+
+    .actions {
+      display: flex;
+    }
+
+    .move {
+      padding: 0.1rem 0.5rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font: inherit;
+      background: var(--bg);
+      cursor: pointer;
+    }
+
+    .next {
+      margin-left: auto;
     }
   `;
 }

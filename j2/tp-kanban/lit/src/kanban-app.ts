@@ -1,5 +1,5 @@
 import { LitElement, css, html } from 'lit';
-import { tasks as initialTasks, type Status, type Task } from './data/tasks.ts';
+import { tasks as initialTasks, type MoveDetail, type Status, type Task } from './data/tasks.ts';
 import './task-column.ts';
 
 const columns: { status: Status; title: string }[] = [
@@ -27,6 +27,15 @@ export class KanbanApp extends LitElement {
     this.tasks = [...this.tasks, newTask];
   }
 
+  moveTask({ id, direction }: MoveDetail) {
+    const statuses = columns.map((column) => column.status);
+    this.tasks = this.tasks.map((task) => {
+      if (task.id !== id) return task;
+      const next = statuses[statuses.indexOf(task.status) + direction];
+      return { ...task, status: next };
+    });
+  }
+
   render() {
     return html`
       <h1>Kanban</h1>
@@ -38,6 +47,7 @@ export class KanbanApp extends LitElement {
               .tasks=${this.tasks.filter((task) => task.status === column.status)}
               ?with-form=${column.status === 'todo'}
               @add-task=${(event: CustomEvent<string>) => this.addTask(event.detail)}
+              @move-task=${(event: CustomEvent<MoveDetail>) => this.moveTask(event.detail)}
             ></task-column>
           `,
         )}
