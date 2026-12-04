@@ -68,3 +68,17 @@
   border-radius: 999px;
   background: var(--accent);
 }
+
+.description {
+  max-width: 32rem;
+}
+
+.neighbors {
+  display: flex;
+  max-width: 48rem;
+  margin-top: 2rem;
+}
+
+.next {
+  margin-left: auto;
+}

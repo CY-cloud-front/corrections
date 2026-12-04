@@ -9,13 +9,16 @@ export function spriteUrl(id) {
   return `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${id}.png`
 }
 
+// The app only lists the first generation
+export const lastId = 151
+
 // #25 → #025, like in the games
 export function formatNumber(id) {
   return `#${String(id).padStart(3, '0')}`
 }
 
 export async function fetchPokemonList() {
-  const response = await fetch(`${apiUrl}/pokemon?limit=151`)
+  const response = await fetch(`${apiUrl}/pokemon?limit=${lastId}`)
   // fetch only fails on network errors: a 404 or a 500 must be checked by hand
   if (!response.ok) throw new Error(`HTTP ${response.status}`)
   const data = await response.json()
@@ -59,14 +62,24 @@ const statLabels = {
 }
 
 export async function fetchPokemon(name) {
-  const response = await fetch(`${apiUrl}/pokemon/${name}`)
+  // Two requests at the same time: the Pokémon, and its species for the French texts
+  const [response, speciesResponse] = await Promise.all([
+    fetch(`${apiUrl}/pokemon/${name}`),
+    fetch(`${apiUrl}/pokemon-species/${name}`),
+  ])
   if (response.status === 404) throw new NotFoundError(name)
-  if (!response.ok) throw new Error(`HTTP ${response.status}`)
+  if (!response.ok || !speciesResponse.ok) throw new Error(`HTTP ${response.status}`)
+  const species = await speciesResponse.json()
   const data = await response.json()
   // Only keep what the page shows, in the units we display
   return {
     id: data.id,
     name: data.name,
+    frenchName: species.names.find((entry) => entry.language.name === 'fr').name,
+    // The texts come from the games, with line breaks to remove
+    description: species.flavor_text_entries
+      .find((entry) => entry.language.name === 'fr')
+      .flavor_text.replace(/\s+/g, ' '),
     artwork: data.sprites.other['official-artwork'].front_default,
     types: data.types.map((entry) => typeLabels[entry.type.name] ?? entry.type.name),
     height: data.height / 10, // decimetres → metres
