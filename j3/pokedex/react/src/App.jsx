@@ -1,8 +1,12 @@
-// Variables starting with VITE_ are read from .env at build time
-console.log(import.meta.env.VITE_API_URL)
+import { PokemonList } from './components/PokemonList'
 
 function App() {
-  return <h1>Pokédex</h1>
+  return (
+    <>
+      <h1>Pokédex</h1>
+      <PokemonList />
+    </>
+  )
 }
 
 export default App
