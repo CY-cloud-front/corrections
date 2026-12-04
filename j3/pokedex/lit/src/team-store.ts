@@ -3,9 +3,20 @@ import type { PokemonSummary } from './api.ts';
 
 export const teamSize = 6;
 
+const storageKey = 'pokedex-team';
+
+// The saved team if there is one, an empty team otherwise
+function loadTeam(): PokemonSummary[] {
+  try {
+    return JSON.parse(localStorage.getItem(storageKey) ?? '[]');
+  } catch {
+    return [];
+  }
+}
+
 // Lit has no store: a plain object that sends a "change" event is enough
 class TeamStore extends EventTarget {
-  team: PokemonSummary[] = [];
+  team: PokemonSummary[] = loadTeam();
 
   get isFull() {
     return this.team.length >= teamSize;
@@ -18,11 +29,17 @@ class TeamStore extends EventTarget {
   add(pokemon: PokemonSummary) {
     if (this.isFull || this.has(pokemon.id)) return;
     this.team = [...this.team, pokemon];
-    this.dispatchEvent(new Event('change'));
+    this.save();
   }
 
   remove(id: number) {
     this.team = this.team.filter((member) => member.id !== id);
+    this.save();
+  }
+
+  // Saves the team, then tells the components to re-render
+  private save() {
+    localStorage.setItem(storageKey, JSON.stringify(this.team));
     this.dispatchEvent(new Event('change'));
   }
 }
