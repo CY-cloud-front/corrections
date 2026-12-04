@@ -10,11 +10,11 @@ export class PokemonCard extends LitElement {
 
   render() {
     return html`
-      <article class="card">
+      <a class="card" href="/pokemon/${this.pokemon.name}">
         <img class="sprite" src=${this.pokemon.sprite} alt="" width="96" height="96" />
         <span class="number">${formatNumber(this.pokemon.id)}</span>
         <h2 class="name">${this.pokemon.name}</h2>
-      </article>
+      </a>
     `;
   }
 
@@ -26,7 +26,13 @@ export class PokemonCard extends LitElement {
       padding: 0.75rem;
       border: 1px solid var(--border);
       border-radius: 12px;
+      color: inherit;
+      text-decoration: none;
       background: var(--surface);
+    }
+
+    .card:hover {
+      border-color: var(--accent);
     }
 
     .sprite {

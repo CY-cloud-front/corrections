@@ -1,11 +1,31 @@
 import { LitElement, css, html } from 'lit';
-import './pokemon-list.ts';
+import { Router } from '@lit-labs/router';
+import './pages/home-page.ts';
+import './pages/pokemon-page.ts';
+import './pages/not-found-page.ts';
 
 export class PokedexApp extends LitElement {
+  // The Router also catches clicks on <a> to change page without reloading
+  private router = new Router(
+    this,
+    [
+      { path: '/', render: () => html`<home-page></home-page>` },
+      {
+        path: '/pokemon/:name',
+        render: ({ name }) => html`<pokemon-page .name=${name}></pokemon-page>`,
+      },
+    ],
+    // Any other address
+    { fallback: { render: () => html`<not-found-page></not-found-page>` } },
+  );
+
   render() {
     return html`
-      <h1>Pokédex</h1>
-      <pokemon-list></pokemon-list>
+      <header class="header">
+        <a class="brand" href="/">Pokédex</a>
+      </header>
+      <!-- The page of the current route is shown here -->
+      <main>${this.router.outlet()}</main>
     `;
   }
 
@@ -15,8 +35,22 @@ export class PokedexApp extends LitElement {
       display: block;
     }
 
-    h1 {
-      margin: 0 0 1.5rem;
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
     }
   `;
 }
