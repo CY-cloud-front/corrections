@@ -1,11 +1,12 @@
-import { LitElement, css, html } from 'lit';
+import { LitElement, css, html, nothing } from 'lit';
 import { Task } from '@lit/task';
-import { fetchPokemon, formatNumber, NotFoundError } from '../api.ts';
+import { fetchPokemon, formatNumber, lastId, NotFoundError } from '../api.ts';
 import { appUrl } from '../app-url.ts';
 import { pageStyles } from './shared-styles.ts';
 import '../team-button.ts';
 
 export class PokemonPage extends LitElement {
+  // A name, or a number for the previous and next links
   static properties = {
     name: { type: String },
   };
@@ -14,9 +15,21 @@ export class PokemonPage extends LitElement {
 
   // The task runs again each time args changes; only the latest answer is shown
   private pokemon = new Task(this, {
-    task: ([name]) => fetchPokemon(name),
+    task: async ([name]) => {
+      const pokemon = await fetchPokemon(name);
+      document.title = `${pokemon.frenchName} · Pokédex`;
+      return pokemon;
+    },
     args: () => [this.name],
   });
+
+  private initialTitle = document.title;
+
+  // Back to the title of index.html when leaving the page
+  disconnectedCallback() {
+    super.disconnectedCallback();
+    document.title = this.initialTitle;
+  }
 
   render() {
     return html`
@@ -36,7 +49,8 @@ export class PokemonPage extends LitElement {
             <img src=${pokemon.artwork} alt="" width="240" height="240" />
             <div>
               <span class="number">${formatNumber(pokemon.id)}</span>
-              <h1 class="name">${pokemon.name}</h1>
+              <h1 class="name">${pokemon.frenchName}</h1>
+              <p class="description">${pokemon.description}</p>
               <ul class="types">
                 ${pokemon.types.map((type) => html`<li class="type">${type}</li>`)}
               </ul>
@@ -62,6 +76,22 @@ export class PokemonPage extends LitElement {
               </dl>
             </div>
           </article>
+          <nav class="neighbors" aria-label="Pokémon voisins">
+            ${
+              pokemon.id > 1
+                ? html`<a href=${appUrl(`/pokemon/${pokemon.id - 1}`)}
+                    >← ${formatNumber(pokemon.id - 1)}</a
+                  >`
+                : nothing
+            }
+            ${
+              pokemon.id < lastId
+                ? html`<a class="next" href=${appUrl(`/pokemon/${pokemon.id + 1}`)}>
+                    ${formatNumber(pokemon.id + 1)} →
+                  </a>`
+                : nothing
+            }
+          </nav>
         `,
       })}
     `;
@@ -139,6 +169,20 @@ export class PokemonPage extends LitElement {
         height: 0.5rem;
         border-radius: 999px;
         background: var(--accent);
+      }
+
+      .description {
+        max-width: 32rem;
+      }
+
+      .neighbors {
+        display: flex;
+        max-width: 48rem;
+        margin-top: 2rem;
+      }
+
+      .next {
+        margin-left: auto;
       }
     `,
   ];
