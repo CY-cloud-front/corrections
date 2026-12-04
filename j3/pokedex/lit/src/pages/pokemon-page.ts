@@ -2,6 +2,7 @@ import { LitElement, css, html } from 'lit';
 import { Task } from '@lit/task';
 import { fetchPokemon, formatNumber, NotFoundError } from '../api.ts';
 import { pageStyles } from './shared-styles.ts';
+import '../team-button.ts';
 
 export class PokemonPage extends LitElement {
   static properties = {
@@ -38,6 +39,7 @@ export class PokemonPage extends LitElement {
               <ul class="types">
                 ${pokemon.types.map((type) => html`<li class="type">${type}</li>`)}
               </ul>
+              <team-button .pokemon=${pokemon}></team-button>
               <dl class="sizes">
                 <dt>Taille</dt>
                 <dd>${pokemon.height.toLocaleString('fr-FR')} m</dd>

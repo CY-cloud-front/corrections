@@ -3,6 +3,8 @@ import { Router } from '@lit-labs/router';
 import './pages/home-page.ts';
 import './pages/pokemon-page.ts';
 import './pages/not-found-page.ts';
+import './pages/team-page.ts';
+import { TeamController, teamSize, teamStore } from './team-store.ts';
 
 export class PokedexApp extends LitElement {
   // The Router also catches clicks on <a> to change page without reloading
@@ -14,15 +16,20 @@ export class PokedexApp extends LitElement {
         path: '/pokemon/:name',
         render: ({ name }) => html`<pokemon-page .name=${name}></pokemon-page>`,
       },
+      { path: '/equipe', render: () => html`<team-page></team-page>` },
     ],
     // Any other address
     { fallback: { render: () => html`<not-found-page></not-found-page>` } },
   );
 
+  // Never read: the controller is only there to re-render when the team changes
+  protected readonly team = new TeamController(this);
+
   render() {
     return html`
       <header class="header">
         <a class="brand" href="/">Pokédex</a>
+        <a class="nav-link" href="/equipe">Mon équipe (${teamStore.team.length}/${teamSize})</a>
       </header>
       <!-- The page of the current route is shown here -->
       <main>${this.router.outlet()}</main>
@@ -49,6 +56,12 @@ export class PokedexApp extends LitElement {
     .brand {
       font-size: 1.5rem;
       font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .nav-link {
+      font-weight: 600;
       color: var(--accent);
       text-decoration: none;
     }
