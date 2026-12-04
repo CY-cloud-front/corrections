@@ -6,6 +6,9 @@ import { TeamPage } from './pages/TeamPage'
 import { teamSize, useTeamStore } from './stores/team'
 import styles from './App.module.css'
 
+// Set by the deployment workflow, missing with npm run dev
+const commit = import.meta.env.VITE_COMMIT
+
 function App() {
   const teamCount = useTeamStore((state) => state.team.length)
 
@@ -29,6 +32,9 @@ function App() {
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>
+      <footer className={styles.footer}>
+        {commit ? `Version ${commit.slice(0, 7)}` : 'Version de développement'}
+      </footer>
     </>
   )
 }
