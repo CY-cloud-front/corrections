@@ -4,3 +4,6 @@ dist/
 .idea/
 .vscode/
 *.log
+
+# The .env files of the corrections only hold public values (VITE_ variables)
+!.env

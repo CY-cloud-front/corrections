@@ -23,6 +23,19 @@ Le TP évolutif : un tableau Kanban, étape par étape, dans les trois framework
 
 Chaque étape est publiée au fur et à mesure, avec un commit par étape et par framework : l'historique Git permet de voir ce qui change d'une étape à l'autre. Les bonus sont corrigés à la fin, dans des commits « bonus » à part : la dernière version est le projet complet.
 
+## Jour 3 · Construire une app
+
+La mini app : un Pokédex qui lit l'API publique [PokéAPI](https://pokeapi.co), avec des routes, un store et un déploiement sur GitHub Pages. Chacun la fait dans un seul framework, au choix.
+
+| Dossier | Contenu |
+| --- | --- |
+| [`j3/pokedex/react`](j3/pokedex/react) | Le Pokédex en React, avec React Router et Zustand |
+| [`j3/pokedex/vue`](j3/pokedex/vue) | Le Pokédex en Vue, avec Vue Router et Pinia |
+| [`j3/pokedex/angular`](j3/pokedex/angular) | Le Pokédex en Angular, avec son router et un service |
+| [`j3/pokedex/lit`](j3/pokedex/lit) | Le Pokédex en Lit, avec @lit-labs/router et @lit/task |
+
+Comme au J2, il y a un commit par étape et par framework, puis les bonus dans des commits à part.
+
 ## Jour 4 · CSS et responsive
 
 Le fil rouge : habiller Bobine, un catalogue des films du studio Ghibli déjà écrit en React mais sans CSS, puis le rendre responsive.
