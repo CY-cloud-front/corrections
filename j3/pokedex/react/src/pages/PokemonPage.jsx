@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { fetchPokemon, formatNumber, NotFoundError } from '../api'
+import { TeamButton } from '../components/TeamButton'
 import styles from './PokemonPage.module.css'
 
 export function PokemonPage() {
@@ -53,6 +54,7 @@ export function PokemonPage() {
                 </li>
               ))}
             </ul>
+            <TeamButton pokemon={pokemon} />
             <dl className={styles.sizes}>
               <dt>Taille</dt>
               <dd>{pokemon.height.toLocaleString('fr-FR')} m</dd>
