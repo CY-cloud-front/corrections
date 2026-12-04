@@ -1,0 +1,11 @@
+@if (pokemons.isLoading()) {
+  <p role="status">Chargement…</p>
+} @else if (pokemons.error()) {
+  <p role="alert">Impossible de charger les Pokémon.</p>
+} @else {
+  <ul class="grid">
+    @for (pokemon of pokemons.value(); track pokemon.id) {
+      <li><app-pokemon-card [pokemon]="pokemon" /></li>
+    }
+  </ul>
+}

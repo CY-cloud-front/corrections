@@ -1,10 +1,9 @@
 import { Component } from '@angular/core';
-import { environment } from '../environments/environment';
-
-console.log(environment.apiUrl);
+import { PokemonList } from './pokemon-list/pokemon-list';
 
 @Component({
   selector: 'app-root',
+  imports: [PokemonList],
   styleUrl: './app.css',
   templateUrl: './app.html',
 })
