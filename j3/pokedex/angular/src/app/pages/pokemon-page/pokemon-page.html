@@ -12,7 +12,8 @@
     <img [src]="pokemon.artwork" alt="" width="240" height="240" />
     <div>
       <span class="number">{{ formatNumber(pokemon.id) }}</span>
-      <h1 class="name">{{ pokemon.name }}</h1>
+      <h1 class="name">{{ pokemon.frenchName }}</h1>
+      <p class="description">{{ pokemon.description }}</p>
       <ul class="types">
         @for (type of pokemon.types; track type) {
           <li class="type">{{ type }}</li>
@@ -38,4 +39,14 @@
       </dl>
     </div>
   </article>
+  <nav class="neighbors" aria-label="Pokémon voisins">
+    @if (pokemon.id > 1) {
+      <a [routerLink]="['/pokemon', pokemon.id - 1]">← {{ formatNumber(pokemon.id - 1) }}</a>
+    }
+    @if (pokemon.id < lastId) {
+      <a class="next" [routerLink]="['/pokemon', pokemon.id + 1]">
+        {{ formatNumber(pokemon.id + 1) }} →
+      </a>
+    }
+  </nav>
 }
