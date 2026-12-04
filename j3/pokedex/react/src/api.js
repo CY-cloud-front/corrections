@@ -24,3 +24,56 @@ export async function fetchPokemonList() {
     return { id, name: pokemon.name, sprite: spriteUrl(id) }
   })
 }
+
+// Thrown when the API answers 404, to show a different message
+export class NotFoundError extends Error {}
+
+const typeLabels = {
+  normal: 'Normal',
+  fire: 'Feu',
+  water: 'Eau',
+  grass: 'Plante',
+  electric: 'Électrik',
+  ice: 'Glace',
+  fighting: 'Combat',
+  poison: 'Poison',
+  ground: 'Sol',
+  flying: 'Vol',
+  psychic: 'Psy',
+  bug: 'Insecte',
+  rock: 'Roche',
+  ghost: 'Spectre',
+  dragon: 'Dragon',
+  dark: 'Ténèbres',
+  steel: 'Acier',
+  fairy: 'Fée',
+}
+
+const statLabels = {
+  hp: 'PV',
+  attack: 'Attaque',
+  defense: 'Défense',
+  'special-attack': 'Attaque spé.',
+  'special-defense': 'Défense spé.',
+  speed: 'Vitesse',
+}
+
+export async function fetchPokemon(name) {
+  const response = await fetch(`${apiUrl}/pokemon/${name}`)
+  if (response.status === 404) throw new NotFoundError(name)
+  if (!response.ok) throw new Error(`HTTP ${response.status}`)
+  const data = await response.json()
+  // Only keep what the page shows, in the units we display
+  return {
+    id: data.id,
+    name: data.name,
+    artwork: data.sprites.other['official-artwork'].front_default,
+    types: data.types.map((entry) => typeLabels[entry.type.name] ?? entry.type.name),
+    height: data.height / 10, // decimetres → metres
+    weight: data.weight / 10, // hectograms → kilograms
+    stats: data.stats.map((entry) => ({
+      label: statLabels[entry.stat.name] ?? entry.stat.name,
+      value: entry.base_stat,
+    })),
+  }
+}
