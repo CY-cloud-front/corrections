@@ -33,7 +33,8 @@ jobs:
       # Installs exactly the versions of package-lock.json
       - run: npm ci
       # The site is served from https://<account>.github.io/<repository>/
-      - run: npm run build -- --base-href /${{ github.event.repository.name }}/
+      # --define replaces COMMIT in the code by the commit being deployed
+      - run: npm run build -- --base-href /${{ github.event.repository.name }}/ --define "COMMIT='${{ github.sha }}'"
       # GitHub Pages answers with 404.html when an address has no file:
       # with a copy of index.html, the app starts and its router shows the right page
       - run: cp dist/angular/browser/index.html dist/angular/browser/404.html

@@ -9,3 +9,6 @@
   <!-- The page of the current route is shown here -->
   <router-outlet />
 </main>
+<footer class="footer">
+  {{ commit ? 'Version ' + commit.slice(0, 7) : 'Version de développement' }}
+</footer>
