@@ -30,7 +30,9 @@ export class PokedexApp extends LitElement {
     return html`
       <header class="header">
         <a class="brand" href=${appUrl('/')}>Pokédex</a>
-        <a class="nav-link" href=${appUrl('/equipe')}>Mon équipe (${teamStore.team.length}/${teamSize})</a>
+        <a class="nav-link" href=${appUrl('/equipe')}
+          >Mon équipe (${teamStore.team.length}/${teamSize})</a
+        >
       </header>
       <!-- The page of the current route is shown here -->
       <main>${this.router.outlet()}</main>
