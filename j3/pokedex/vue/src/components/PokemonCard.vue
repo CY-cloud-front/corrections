@@ -7,11 +7,11 @@ defineProps({
 </script>
 
 <template>
-  <article class="card">
+  <RouterLink class="card" :to="`/pokemon/${pokemon.name}`">
     <img class="sprite" :src="pokemon.sprite" alt="" width="96" height="96" />
     <span class="number">{{ formatNumber(pokemon.id) }}</span>
     <h2 class="name">{{ pokemon.name }}</h2>
-  </article>
+  </RouterLink>
 </template>
 
 <style scoped>
@@ -22,7 +22,13 @@ defineProps({
   padding: 0.75rem;
   border: 1px solid var(--border);
   border-radius: 12px;
+  color: inherit;
+  text-decoration: none;
   background: var(--surface);
+}
+
+.card:hover {
+  border-color: var(--accent);
 }
 
 .sprite {
