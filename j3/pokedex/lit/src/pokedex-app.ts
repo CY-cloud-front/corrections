@@ -1,5 +1,6 @@
 import { LitElement, css, html } from 'lit';
 import { Router } from '@lit-labs/router';
+import { appUrl } from './app-url.ts';
 import './pages/home-page.ts';
 import './pages/pokemon-page.ts';
 import './pages/not-found-page.ts';
@@ -11,12 +12,12 @@ export class PokedexApp extends LitElement {
   private router = new Router(
     this,
     [
-      { path: '/', render: () => html`<home-page></home-page>` },
+      { path: appUrl('/'), render: () => html`<home-page></home-page>` },
       {
-        path: '/pokemon/:name',
+        path: appUrl('/pokemon/:name'),
         render: ({ name }) => html`<pokemon-page .name=${name}></pokemon-page>`,
       },
-      { path: '/equipe', render: () => html`<team-page></team-page>` },
+      { path: appUrl('/equipe'), render: () => html`<team-page></team-page>` },
     ],
     // Any other address
     { fallback: { render: () => html`<not-found-page></not-found-page>` } },
@@ -28,8 +29,8 @@ export class PokedexApp extends LitElement {
   render() {
     return html`
       <header class="header">
-        <a class="brand" href="/">Pokédex</a>
-        <a class="nav-link" href="/equipe">Mon équipe (${teamStore.team.length}/${teamSize})</a>
+        <a class="brand" href=${appUrl('/')}>Pokédex</a>
+        <a class="nav-link" href=${appUrl('/equipe')}>Mon équipe (${teamStore.team.length}/${teamSize})</a>
       </header>
       <!-- The page of the current route is shown here -->
       <main>${this.router.outlet()}</main>

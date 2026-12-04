@@ -1,5 +1,6 @@
 import { LitElement, css, html } from 'lit';
 import { formatNumber, type PokemonSummary } from './api.ts';
+import { appUrl } from './app-url.ts';
 
 export class PokemonCard extends LitElement {
   static properties = {
@@ -10,7 +11,7 @@ export class PokemonCard extends LitElement {
 
   render() {
     return html`
-      <a class="card" href="/pokemon/${this.pokemon.name}">
+      <a class="card" href=${appUrl(`/pokemon/${this.pokemon.name}`)}>
         <img class="sprite" src=${this.pokemon.sprite} alt="" width="96" height="96" />
         <span class="number">${formatNumber(this.pokemon.id)}</span>
         <h2 class="name">${this.pokemon.name}</h2>

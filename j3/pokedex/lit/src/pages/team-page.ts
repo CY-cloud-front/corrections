@@ -1,6 +1,7 @@
 import { LitElement, css, html } from 'lit';
 import { repeat } from 'lit/directives/repeat.js';
 import { TeamController, teamSize, teamStore } from '../team-store.ts';
+import { appUrl } from '../app-url.ts';
 import { pageStyles } from './shared-styles.ts';
 import '../pokemon-card.ts';
 
@@ -16,7 +17,7 @@ export class TeamPage extends LitElement {
         team.length === 0
           ? html`<p>
               Votre équipe est vide. Ajoutez des Pokémon depuis leur page,
-              <a href="/">à partir de la liste</a>.
+              <a href=${appUrl('/')}>à partir de la liste</a>.
             </p>`
           : html`
               <ul class="grid">

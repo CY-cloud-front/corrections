@@ -1,6 +1,7 @@
 import { LitElement, css, html } from 'lit';
 import { Task } from '@lit/task';
 import { fetchPokemon, formatNumber, NotFoundError } from '../api.ts';
+import { appUrl } from '../app-url.ts';
 import { pageStyles } from './shared-styles.ts';
 import '../team-button.ts';
 
@@ -19,7 +20,7 @@ export class PokemonPage extends LitElement {
 
   render() {
     return html`
-      <a href="/">← Retour à la liste</a>
+      <a href=${appUrl('/')}>← Retour à la liste</a>
       ${this.pokemon.render({
         pending: () => html`<p role="status">Chargement…</p>`,
         error: (error) =>
