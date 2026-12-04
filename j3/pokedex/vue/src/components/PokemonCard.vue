@@ -1,9 +1,12 @@
 <script setup>
 import { formatNumber } from '../api'
+import { useTeamStore } from '../stores/team'
 
 defineProps({
   pokemon: { type: Object, required: true },
 })
+
+const teamStore = useTeamStore()
 </script>
 
 <template>
@@ -11,6 +14,7 @@ defineProps({
     <img class="sprite" :src="pokemon.sprite" alt="" width="96" height="96" />
     <span class="number">{{ formatNumber(pokemon.id) }}</span>
     <h2 class="name">{{ pokemon.name }}</h2>
+    <span v-if="teamStore.has(pokemon.id)" class="badge">Dans l'équipe</span>
   </RouterLink>
 </template>
 
@@ -44,5 +48,10 @@ defineProps({
   margin: 0;
   font-size: 1rem;
   text-transform: capitalize;
+}
+.badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--accent);
 }
 </style>

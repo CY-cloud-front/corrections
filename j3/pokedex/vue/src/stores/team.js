@@ -1,11 +1,24 @@
 import { defineStore } from 'pinia'
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 
 export const teamSize = 6
 
+const storageKey = 'pokedex-team'
+
+// The saved team if there is one, an empty team otherwise
+function loadTeam() {
+  try {
+    return JSON.parse(localStorage.getItem(storageKey)) ?? []
+  } catch {
+    return []
+  }
+}
+
 // One store for the whole app: any component can read the team or change it
 export const useTeamStore = defineStore('team', () => {
-  const team = ref([])
+  const team = ref(loadTeam())
+  // deep: also runs when push changes the array without replacing it
+  watch(team, (value) => localStorage.setItem(storageKey, JSON.stringify(value)), { deep: true })
   const isFull = computed(() => team.value.length >= teamSize)
 
   function has(id) {
