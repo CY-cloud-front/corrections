@@ -7,8 +7,11 @@ export function PokemonList() {
   const [pokemons, setPokemons] = useState([])
   // 'loading', 'error' or 'success'
   const [status, setStatus] = useState('loading')
+  // Changing it runs the effect again
+  const [attempt, setAttempt] = useState(0)
+  const [search, setSearch] = useState('')
 
-  // Runs once, after the first render
+  // Runs after the first render, then each time attempt changes
   useEffect(() => {
     let ignore = false
     fetchPokemonList()
@@ -24,18 +27,51 @@ export function PokemonList() {
     return () => {
       ignore = true
     }
-  }, [])
+  }, [attempt])
+
+  function retry() {
+    setStatus('loading')
+    setAttempt(attempt + 1)
+  }
 
   if (status === 'loading') return <p role="status">Chargement…</p>
-  if (status === 'error') return <p role="alert">Impossible de charger les Pokémon.</p>
+  if (status === 'error') {
+    return (
+      <p role="alert">
+        Impossible de charger les Pokémon.
+        <button className={styles.retry} type="button" onClick={retry}>
+          Réessayer
+        </button>
+      </p>
+    )
+  }
+
+  // Derived from the state on each render, never stored
+  const visiblePokemons = pokemons.filter((pokemon) =>
+    pokemon.name.includes(search.trim().toLowerCase()),
+  )
 
   return (
-    <ul className={styles.grid}>
-      {pokemons.map((pokemon) => (
-        <li key={pokemon.id}>
-          <PokemonCard pokemon={pokemon} />
-        </li>
-      ))}
-    </ul>
+    <>
+      <input
+        className={styles.search}
+        type="search"
+        aria-label="Rechercher un Pokémon"
+        placeholder="Rechercher un Pokémon"
+        value={search}
+        onChange={(event) => setSearch(event.target.value)}
+      />
+      {visiblePokemons.length === 0 ? (
+        <p>Aucun Pokémon ne correspond à cette recherche.</p>
+      ) : (
+        <ul className={styles.grid}>
+          {visiblePokemons.map((pokemon) => (
+            <li key={pokemon.id}>
+              <PokemonCard pokemon={pokemon} />
+            </li>
+          ))}
+        </ul>
+      )}
+    </>
   )
 }
