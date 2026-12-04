@@ -1,8 +1,9 @@
 <script setup>
-import { ref, watch } from 'vue'
-import { fetchPokemon, formatNumber, NotFoundError } from '../api'
+import { onUnmounted, ref, watch } from 'vue'
+import { fetchPokemon, formatNumber, lastId, NotFoundError } from '../api'
 import TeamButton from '../components/TeamButton.vue'
 
+// A name, or a number for the previous and next links
 const props = defineProps({
   name: { type: String, required: true },
 })
@@ -23,13 +24,21 @@ watch(
     error.value = null
     try {
       const data = await fetchPokemon(name)
-      if (!ignore) pokemon.value = data
+      if (ignore) return
+      pokemon.value = data
+      document.title = `${data.frenchName} · Pokédex`
     } catch (err) {
       if (!ignore) error.value = err
     }
   },
   { immediate: true },
 )
+
+// Back to the title of index.html when leaving the page
+const initialTitle = document.title
+onUnmounted(() => {
+  document.title = initialTitle
+})
 </script>
 
 <template>
@@ -46,7 +55,8 @@ watch(
     <img :src="pokemon.artwork" alt="" width="240" height="240" />
     <div>
       <span class="number">{{ formatNumber(pokemon.id) }}</span>
-      <h1 class="name">{{ pokemon.name }}</h1>
+      <h1 class="name">{{ pokemon.frenchName }}</h1>
+      <p class="description">{{ pokemon.description }}</p>
       <ul class="types">
         <li v-for="type in pokemon.types" :key="type" class="type">{{ type }}</li>
       </ul>
@@ -68,6 +78,14 @@ watch(
       </dl>
     </div>
   </article>
+  <nav v-if="pokemon" class="neighbors" aria-label="Pokémon voisins">
+    <RouterLink v-if="pokemon.id > 1" :to="`/pokemon/${pokemon.id - 1}`">
+      ← {{ formatNumber(pokemon.id - 1) }}
+    </RouterLink>
+    <RouterLink v-if="pokemon.id < lastId" class="next" :to="`/pokemon/${pokemon.id + 1}`">
+      {{ formatNumber(pokemon.id + 1) }} →
+    </RouterLink>
+  </nav>
 </template>
 
 <style scoped>
@@ -140,5 +158,18 @@ watch(
   height: 0.5rem;
   border-radius: 999px;
   background: var(--accent);
+}
+.description {
+  max-width: 32rem;
+}
+
+.neighbors {
+  display: flex;
+  max-width: 48rem;
+  margin-top: 2rem;
+}
+
+.next {
+  margin-left: auto;
 }
 </style>
