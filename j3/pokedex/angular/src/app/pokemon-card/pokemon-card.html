@@ -1,5 +1,5 @@
-<article class="card">
+<a class="card" [routerLink]="['/pokemon', pokemon().name]">
   <img class="sprite" [src]="pokemon().sprite" alt="" width="96" height="96" />
   <span class="number">{{ formatNumber(pokemon().id) }}</span>
   <h2 class="name">{{ pokemon().name }}</h2>
-</article>
+</a>

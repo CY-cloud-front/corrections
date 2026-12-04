@@ -1,9 +1,9 @@
 import { Component } from '@angular/core';
-import { PokemonList } from './pokemon-list/pokemon-list';
+import { RouterLink, RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',
-  imports: [PokemonList],
+  imports: [RouterLink, RouterOutlet],
   styleUrl: './app.css',
   templateUrl: './app.html',
 })
