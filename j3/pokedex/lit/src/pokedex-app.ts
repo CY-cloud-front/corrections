@@ -7,6 +7,9 @@ import './pages/not-found-page.ts';
 import './pages/team-page.ts';
 import { TeamController, teamSize, teamStore } from './team-store.ts';
 
+// Set by the deployment workflow, missing with npm run dev
+const commit = import.meta.env.VITE_COMMIT;
+
 export class PokedexApp extends LitElement {
   // The Router also catches clicks on <a> to change page without reloading
   private router = new Router(
@@ -36,6 +39,9 @@ export class PokedexApp extends LitElement {
       </header>
       <!-- The page of the current route is shown here -->
       <main>${this.router.outlet()}</main>
+      <footer class="footer">
+        ${commit ? `Version ${commit.slice(0, 7)}` : 'Version de développement'}
+      </footer>
     `;
   }
 
@@ -67,6 +73,12 @@ export class PokedexApp extends LitElement {
       font-weight: 600;
       color: var(--accent);
       text-decoration: none;
+    }
+
+    .footer {
+      margin-top: 3rem;
+      font-size: 0.8rem;
+      color: var(--muted);
     }
   `;
 }
