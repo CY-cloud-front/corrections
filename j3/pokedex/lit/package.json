@@ -10,6 +10,7 @@
     "format": "prettier --write src"
   },
   "dependencies": {
+    "@lit/task": "^1.0.3",
     "lit": "^3.3.3"
   },
   "devDependencies": {

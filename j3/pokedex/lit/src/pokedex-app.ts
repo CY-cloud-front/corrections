@@ -1,11 +1,12 @@
 import { LitElement, css, html } from 'lit';
-
-// Variables starting with VITE_ are read from .env at build time
-console.log(import.meta.env.VITE_API_URL);
+import './pokemon-list.ts';
 
 export class PokedexApp extends LitElement {
   render() {
-    return html`<h1>Pokédex</h1>`;
+    return html`
+      <h1>Pokédex</h1>
+      <pokemon-list></pokemon-list>
+    `;
   }
 
   // Global styles stop at the shadow DOM, only CSS variables go through
