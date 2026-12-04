@@ -34,6 +34,9 @@ jobs:
       - run: npm ci
       # The site is served from https://<account>.github.io/<repository>/
       - run: npm run build -- --base=/${{ github.event.repository.name }}/
+        env:
+          # Read by the app with import.meta.env.VITE_COMMIT
+          VITE_COMMIT: ${{ github.sha }}
       # GitHub Pages answers with 404.html when an address has no file:
       # with a copy of index.html, the app starts and its router shows the right page
       - run: cp dist/index.html dist/404.html
