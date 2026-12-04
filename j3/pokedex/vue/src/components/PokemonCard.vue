@@ -1,0 +1,42 @@
+<script setup>
+import { formatNumber } from '../api'
+
+defineProps({
+  pokemon: { type: Object, required: true },
+})
+</script>
+
+<template>
+  <article class="card">
+    <img class="sprite" :src="pokemon.sprite" alt="" width="96" height="96" />
+    <span class="number">{{ formatNumber(pokemon.id) }}</span>
+    <h2 class="name">{{ pokemon.name }}</h2>
+  </article>
+</template>
+
+<style scoped>
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.sprite {
+  image-rendering: pixelated;
+}
+
+.number {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.name {
+  margin: 0;
+  font-size: 1rem;
+  text-transform: capitalize;
+}
+</style>
