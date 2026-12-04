@@ -28,3 +28,9 @@
   font-size: 1rem;
   text-transform: capitalize;
 }
+
+.badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--accent);
+}
