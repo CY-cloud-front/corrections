@@ -1,10 +1,11 @@
 import { Component, input, resource } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { fetchPokemon, formatNumber, NotFoundError } from '../../api';
+import { TeamButton } from '../../team-button/team-button';
 
 @Component({
   selector: 'app-pokemon-page',
-  imports: [RouterLink],
+  imports: [RouterLink, TeamButton],
   templateUrl: './pokemon-page.html',
   styleUrl: './pokemon-page.css',
 })

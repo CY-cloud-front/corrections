@@ -1,5 +1,9 @@
 <header class="header">
   <a class="brand" routerLink="/">Pokédex</a>
+  <!-- routerLinkActive adds the class when its route is the current one -->
+  <a class="nav-link" routerLink="/equipe" routerLinkActive="active">
+    Mon équipe ({{ teamStore.team().length }}/{{ teamSize }})
+  </a>
 </header>
 <main>
   <!-- The page of the current route is shown here -->

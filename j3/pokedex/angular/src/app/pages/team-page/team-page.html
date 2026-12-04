@@ -1,0 +1,16 @@
+<h1>Mon équipe ({{ teamStore.team().length }}/{{ teamSize }})</h1>
+@if (teamStore.team().length === 0) {
+  <p>
+    Votre équipe est vide. Ajoutez des Pokémon depuis leur page,
+    <a routerLink="/">à partir de la liste</a>.
+  </p>
+} @else {
+  <ul class="grid">
+    @for (pokemon of teamStore.team(); track pokemon.id) {
+      <li class="member">
+        <app-pokemon-card [pokemon]="pokemon" />
+        <button class="remove" type="button" (click)="teamStore.remove(pokemon.id)">Retirer</button>
+      </li>
+    }
+  </ul>
+}

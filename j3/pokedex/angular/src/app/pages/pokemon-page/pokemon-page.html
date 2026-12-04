@@ -18,6 +18,7 @@
           <li class="type">{{ type }}</li>
         }
       </ul>
+      <app-team-button [pokemon]="pokemon" />
       <dl class="sizes">
         <dt>Taille</dt>
         <dd>{{ pokemon.height.toLocaleString('fr-FR') }} m</dd>
