@@ -1,6 +1,7 @@
-import { Component, input } from '@angular/core';
+import { Component, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { formatNumber, PokemonSummary } from '../api';
+import { TeamStore } from '../team-store';
 
 @Component({
   selector: 'app-pokemon-card',
@@ -11,4 +12,5 @@ import { formatNumber, PokemonSummary } from '../api';
 export class PokemonCard {
   readonly pokemon = input.required<PokemonSummary>();
   protected readonly formatNumber = formatNumber;
+  protected readonly teamStore = inject(TeamStore);
 }

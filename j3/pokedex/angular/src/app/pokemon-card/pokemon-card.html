@@ -2,4 +2,7 @@
   <img class="sprite" [src]="pokemon().sprite" alt="" width="96" height="96" />
   <span class="number">{{ formatNumber(pokemon().id) }}</span>
   <h2 class="name">{{ pokemon().name }}</h2>
+  @if (teamStore.has(pokemon().id)) {
+    <span class="badge">Dans l'équipe</span>
+  }
 </a>
