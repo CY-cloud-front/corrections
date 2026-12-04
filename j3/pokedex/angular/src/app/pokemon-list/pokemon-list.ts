@@ -1,4 +1,4 @@
-import { Component, resource } from '@angular/core';
+import { Component, computed, resource, signal } from '@angular/core';
 import { fetchPokemonList } from '../api';
 import { PokemonCard } from '../pokemon-card/pokemon-card';
 
@@ -11,4 +11,16 @@ import { PokemonCard } from '../pokemon-card/pokemon-card';
 export class PokemonList {
   // A resource runs the loader and exposes value(), isLoading() and error() as signals
   protected readonly pokemons = resource({ loader: () => fetchPokemonList() });
+  protected readonly search = signal('');
+
+  // Derived from the signals, never stored
+  protected readonly visiblePokemons = computed(() =>
+    (this.pokemons.value() ?? []).filter((pokemon) =>
+      pokemon.name.includes(this.search().trim().toLowerCase()),
+    ),
+  );
+
+  protected updateSearch(event: Event) {
+    this.search.set((event.target as HTMLInputElement).value);
+  }
 }

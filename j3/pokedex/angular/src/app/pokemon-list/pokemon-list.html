@@ -1,11 +1,27 @@
 @if (pokemons.isLoading()) {
   <p role="status">Chargement…</p>
 } @else if (pokemons.error()) {
-  <p role="alert">Impossible de charger les Pokémon.</p>
+  <p role="alert">
+    Impossible de charger les Pokémon.
+    <!-- reload() runs the loader again -->
+    <button class="retry" type="button" (click)="pokemons.reload()">Réessayer</button>
+  </p>
 } @else {
-  <ul class="grid">
-    @for (pokemon of pokemons.value(); track pokemon.id) {
-      <li><app-pokemon-card [pokemon]="pokemon" /></li>
-    }
-  </ul>
+  <input
+    class="search"
+    type="search"
+    aria-label="Rechercher un Pokémon"
+    placeholder="Rechercher un Pokémon"
+    [value]="search()"
+    (input)="updateSearch($event)"
+  />
+  @if (visiblePokemons().length === 0) {
+    <p>Aucun Pokémon ne correspond à cette recherche.</p>
+  } @else {
+    <ul class="grid">
+      @for (pokemon of visiblePokemons(); track pokemon.id) {
+        <li><app-pokemon-card [pokemon]="pokemon" /></li>
+      }
+    </ul>
+  }
 }
