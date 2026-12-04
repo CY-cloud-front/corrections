@@ -1,6 +1,7 @@
 <script setup>
 import { ref, watch } from 'vue'
 import { fetchPokemon, formatNumber, NotFoundError } from '../api'
+import TeamButton from '../components/TeamButton.vue'
 
 const props = defineProps({
   name: { type: String, required: true },
@@ -49,6 +50,7 @@ watch(
       <ul class="types">
         <li v-for="type in pokemon.types" :key="type" class="type">{{ type }}</li>
       </ul>
+      <TeamButton :pokemon="pokemon" />
       <dl class="sizes">
         <dt>Taille</dt>
         <dd>{{ pokemon.height.toLocaleString('fr-FR') }} m</dd>

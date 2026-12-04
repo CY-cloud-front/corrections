@@ -1,6 +1,16 @@
+<script setup>
+import { teamSize, useTeamStore } from './stores/team'
+
+const teamStore = useTeamStore()
+</script>
+
 <template>
   <header class="header">
     <RouterLink class="brand" to="/">Pokédex</RouterLink>
+    <!-- RouterLink adds the router-link-active class when its route is the current one -->
+    <RouterLink class="nav-link" to="/equipe">
+      Mon équipe ({{ teamStore.team.length }}/{{ teamSize }})
+    </RouterLink>
   </header>
   <main>
     <!-- The page of the current route is shown here -->
@@ -25,5 +35,14 @@
   font-weight: 700;
   color: var(--accent);
   text-decoration: none;
+}
+
+.nav-link {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.nav-link.router-link-active {
+  text-decoration: underline;
 }
 </style>
