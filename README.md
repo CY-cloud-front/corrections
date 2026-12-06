@@ -36,6 +36,8 @@ La mini app : un Pokédex qui lit l'API publique [PokéAPI](https://pokeapi.co),
 
 Comme au J2, il y a un commit par étape et par framework, puis les bonus dans des commits à part.
 
+Bonus de l'étape 0 : husky lance lint-staged, qui passe Prettier sur les fichiers du commit. Dans le repo d'un étudiant, le projet est à la racine et le hook s'installe tout seul avec `npm install`. Ici, les quatre projets sont dans des sous-dossiers d'un même repo : husky ne trouve pas `.git` (il l'affiche pendant `npm install`) et le hook ne s'active pas.
+
 Les quatre versions sont en ligne, construites à chaque push sur `main` par `.github/workflows/pages.yml` : <https://cy-cloud-front.github.io/corrections/>.
 
 ## Jour 4 · CSS et responsive
