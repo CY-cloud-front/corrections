@@ -1,0 +1,56 @@
+# Builds the J3 Pokédex in the four frameworks and publishes them on one
+# GitHub Pages site: https://<account>.github.io/<repository>/j3/<framework>/
+name: Déploiement des corrections sur GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    env:
+      BASE: /${{ github.event.repository.name }}/j3
+      VITE_COMMIT: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: j3/pokedex/*/package-lock.json
+      - name: Page d'accueil
+        run: |
+          mkdir -p site/j3
+          cp .github/pages/index.html .github/pages/404.html site/
+      - name: React, Vue et Lit
+        run: |
+          for app in react vue lit; do
+            (cd j3/pokedex/$app && npm ci && npm run build -- --base=$BASE/$app/)
+            cp -r j3/pokedex/$app/dist site/j3/$app
+          done
+      - name: Angular
+        working-directory: j3/pokedex/angular
+        run: |
+          npm ci
+          npm run build -- --base-href $BASE/angular/ --define "COMMIT='$VITE_COMMIT'"
+          cp -r dist/angular/browser ../../../site/j3/angular
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v5

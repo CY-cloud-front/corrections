@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Pokédex</title>
+<script>
+  // GitHub Pages has one 404.html for the whole site, but it hosts four apps.
+  // For an address like /<repo>/j3/vue/pokemon/pikachu, load the index.html of
+  // that app in place of this page: the app starts and its router reads the address.
+  const match = location.pathname.match(/^(.*\/j3\/(react|vue|angular|lit)\/)/)
+  if (match) {
+    fetch(match[1] + 'index.html')
+      .then((response) => response.text())
+      .then((html) => {
+        document.open()
+        document.write(html)
+        document.close()
+      })
+  }
+</script>
+</head>
+<body>
+<p>Page introuvable.</p>
+</body>
+</html>
