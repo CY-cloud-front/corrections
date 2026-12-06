@@ -36,7 +36,7 @@ La mini app : un Pokédex qui lit l'API publique [PokéAPI](https://pokeapi.co),
 
 Comme au J2, il y a un commit par étape et par framework, puis les bonus dans des commits à part.
 
-Les quatre versions sont en ligne, construites à chaque push sur `main` par `.github/workflows/pages.yml` : <https://cy-cloud-front.github.io/corrections-prive/>.
+Les quatre versions sont en ligne, construites à chaque push sur `main` par `.github/workflows/pages.yml` : <https://cy-cloud-front.github.io/corrections/>.
 
 ## Jour 4 · CSS et responsive
 
