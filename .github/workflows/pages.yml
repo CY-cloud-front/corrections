@@ -18,6 +18,8 @@ concurrency:
 
 jobs:
   deploy:
+    # Pages is only enabled on the public repository: skip the job on the private one
+    if: github.repository == 'CY-cloud-front/corrections'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
