@@ -20,9 +20,10 @@
 
   --font-family: system-ui, sans-serif;
 
-  --space-s: 0.5rem;
-  --space-m: 1rem;
-  --space-l: 2rem;
+  /* Fluid spacing: grows with the window, between a minimum and a maximum */
+  --space-s: clamp(0.5rem, 0.4rem + 0.5vw, 0.75rem);
+  --space-m: clamp(1rem, 0.8rem + 1vw, 1.5rem);
+  --space-l: clamp(2rem, 1.6rem + 2vw, 3rem);
 
   --radius: 0.5rem;
 }
