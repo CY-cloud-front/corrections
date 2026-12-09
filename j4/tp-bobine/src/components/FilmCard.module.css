@@ -50,6 +50,7 @@
   /* The outline goes on the whole card, not on the link */
   .card:has(.link:focus-visible) {
     outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
   }
 
   .link:focus-visible {

@@ -51,6 +51,10 @@
     margin-block: 1rem;
   }
 
+  .film-page__synopsis {
+    max-inline-size: 60ch;
+  }
+
   .film-page__synopsis::first-letter {
     font-size: 2em;
     font-weight: bold;

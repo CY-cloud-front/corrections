@@ -33,6 +33,10 @@
     container-type: inline-size;
   }
 
+  .film-grid > li:first-child > article {
+    border-width: 3px;
+  }
+
   /* Only the style: the width and the color come from the card */
   .film-grid > li:nth-child(even) > article {
     border-style: dashed;

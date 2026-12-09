@@ -32,9 +32,11 @@ a[href^="http"]::after {
   color: var(--color-on-accent);
 }
 
-/* Only for keyboard focus: a mouse click does not show it */
+/* Only for keyboard focus: a mouse click does not show it.
+   An outline takes no room: the offset does not move anything around */
 :focus-visible {
   outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
 }
 
 /* A block with a width is centered by its auto margins */
@@ -45,7 +47,9 @@ a[href^="http"]::after {
   padding-inline: 1rem;
 }
 
+/* 2.75rem = 44px: big enough for a finger */
 .button {
+  min-block-size: 2.75rem;
   padding-block: 0.5em;
   padding-inline: 1em;
   border: 1px solid var(--color-accent);
