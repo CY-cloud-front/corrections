@@ -18,6 +18,11 @@
     padding-block: 1rem;
   }
 
+  /* Container of the card: the card adapts to the width of its li */
+  .film-grid > li {
+    container-type: inline-size;
+  }
+
   /* Only the style: the width and the color come from the card */
   .film-grid > li:nth-child(even) > article {
     border-style: dashed;

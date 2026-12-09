@@ -26,7 +26,10 @@
     background-color: var(--color-genre);
   }
 
+  /* Fluid: 1.75rem at 360px, 3rem from 1100px, a straight line in between
+     (slope: 1.25rem over 740px = 2.703vw) */
   .film-page__title {
+    font-size: clamp(1.75rem, 1.142rem + 2.703vw, 3rem);
     border-block-end: 0.25rem solid var(--color-genre);
   }
 

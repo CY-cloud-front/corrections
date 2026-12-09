@@ -8,6 +8,11 @@
     padding-block: 1rem;
   }
 
+  /* Container of the card: the card adapts to the width of its li */
+  .selection-grid > li {
+    container-type: inline-size;
+  }
+
   /* The auto margin takes the free space above the button.
      Positioned and later in the HTML than the link: above its ::after */
   .selection-grid .button {

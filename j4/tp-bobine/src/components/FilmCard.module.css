@@ -3,8 +3,8 @@
 
 @layer components {
   /* The width includes the padding and the border because of the first
-     rule of the reset: *, *::before, *::after { box-sizing: border-box; } */
-  /* Positioned: the reference of the year and of the link */
+     rule of the reset: *, *::before, *::after { box-sizing: border-box; }
+     Positioned: the reference of the year and of the link */
   .card {
     position: relative;
     display: flex;
@@ -25,6 +25,14 @@
     flex-direction: column;
     flex-grow: 1;
     gap: var(--space-s);
+  }
+
+  /* As wide as the card, always 2/3: cover crops the image instead of
+     stretching it */
+  .image {
+    inline-size: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
   }
 
   .year {
@@ -54,5 +62,24 @@
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-s);
+  }
+
+  /* A card of at least 22rem: the poster goes to the left of the text */
+  @container (min-width: 22rem) {
+    .card {
+      display: grid;
+      grid-template-columns: 10rem 1fr;
+      gap: var(--space-m);
+    }
+
+    .image {
+      align-self: start;
+    }
+
+    /* Top left corner: the year stays on the poster */
+    .year {
+      inset-inline-start: 0.5rem;
+      inset-inline-end: auto;
+    }
   }
 }

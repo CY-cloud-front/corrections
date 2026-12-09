@@ -10,6 +10,8 @@ export default function FilmPage({ film, previous, next, selected, selectionFull
         <img
           className="film-page__image"
           src={imageUrl(film.id, 480)}
+          srcSet={`${imageUrl(film.id, 240)} 240w, ${imageUrl(film.id, 480)} 480w`}
+          sizes="(min-width: 40rem) 20rem, 15rem"
           alt={`Affiche du film ${film.title}`}
           width="480"
           height="720"
