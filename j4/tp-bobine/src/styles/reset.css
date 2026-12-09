@@ -1,0 +1,27 @@
+/* Small reset, ready to use */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+input,
+button {
+  font: inherit;
+}
+
+ul[class] {
+  padding: 0;
+  list-style: none;
+}
