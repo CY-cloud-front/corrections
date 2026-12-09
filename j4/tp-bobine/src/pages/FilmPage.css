@@ -11,8 +11,23 @@
     gap: var(--space-l);
   }
 
+  /* isolation creates a stacking context: the ::before at z-index -1
+     goes behind the poster, but not behind the page background.
+     align-self: the figure is as tall as the poster, not as the row */
   .film-page__figure {
+    position: relative;
+    isolation: isolate;
+    align-self: start;
     grid-area: figure;
+  }
+
+  .film-page__figure::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    translate: 1rem 1rem;
+    background-color: var(--color-genre);
   }
 
   .film-page__info {

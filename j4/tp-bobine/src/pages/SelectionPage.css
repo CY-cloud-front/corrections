@@ -8,8 +8,10 @@
     padding-block: 1rem;
   }
 
-  /* The auto margin takes the free space above the button */
+  /* The auto margin takes the free space above the button.
+     Positioned and later in the HTML than the link: above its ::after */
   .selection-grid .button {
+    position: relative;
     margin-block-start: auto;
   }
 }

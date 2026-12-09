@@ -4,7 +4,9 @@
 @layer components {
   /* The width includes the padding and the border because of the first
      rule of the reset: *, *::before, *::after { box-sizing: border-box; } */
+  /* Positioned: the reference of the year and of the link */
   .card {
+    position: relative;
     display: flex;
     flex-direction: column;
     gap: var(--space-s);
@@ -25,8 +27,27 @@
     gap: var(--space-s);
   }
 
+  .year {
+    position: absolute;
+    inset-block-start: 0.5rem;
+    inset-inline-end: 0.5rem;
+    padding-block: 0.125em;
+    padding-inline: 0.5em;
+    border-radius: 1em;
+    background-color: var(--color-surface);
+    font-size: 0.875rem;
+    font-weight: bold;
+  }
+
   .title {
     font-size: 1rem;
+  }
+
+  /* The link covers the whole card: a click anywhere opens the film */
+  .link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
   }
 
   .genres {
