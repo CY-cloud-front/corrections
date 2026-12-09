@@ -1,1 +1,10 @@
 /* Page-wide styles: body, headings, links, .main, .button, .not-found */
+
+body {
+  line-height: 1.5;
+}
+
+/* Only for keyboard focus: a mouse click does not show it */
+:focus-visible {
+  outline: 3px solid;
+}

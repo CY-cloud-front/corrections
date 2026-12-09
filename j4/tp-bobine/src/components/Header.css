@@ -1,2 +1,16 @@
 /* Header: .site-header, .site-header__logo, .site-header__nav, .site-header__links, .site-header__link, .site-header__count, .theme-toggle
    The link of the current page has aria-current="page" */
+
+.site-header__link {
+  text-decoration: none;
+}
+
+.site-header__link[aria-current="page"] {
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+/* A li preceded by another li: never before the first link */
+.site-header__links li + li::before {
+  content: "· ";
+}
