@@ -7,9 +7,14 @@ body {
   line-height: 1.5;
 }
 
-h1,
-h2,
-h3 {
+/* Specificity (0,0,1): wins over the :where() rule below */
+h1 {
+  font-size: 2rem;
+}
+
+/* :where() has a specificity of 0: any other rule wins, even written above */
+:where(h1, h2, h3) {
+  font-size: 1.25rem;
   font-weight: 600;
 }
 

@@ -1,6 +1,9 @@
 @layer reset, theme, base, components;
 /* Entry point: every global stylesheet is imported here */
 /* The components layer is filled by the CSS of each component: @layer components { … } */
+/* With !important the order of the layers is reversed: an !important of the
+   reset layer wins over an !important of the components layer, so that a first
+   layer (a reset, a library) can protect a declaration from the next ones. */
 @import './reset.css' layer(reset);
 @import './theme.css' layer(theme);
 @import './base.css' layer(base);

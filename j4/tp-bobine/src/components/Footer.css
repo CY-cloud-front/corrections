@@ -7,4 +7,9 @@
     color: var(--color-muted);
     text-align: center;
   }
+
+  /* inherit: the color of the footer text, whatever it is */
+  .site-footer a {
+    color: inherit;
+  }
 }
