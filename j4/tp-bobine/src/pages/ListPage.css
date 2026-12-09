@@ -1,6 +1,15 @@
 /* ListPage: .list-page, .list-page__head, .list-page__title, .list-page__empty, .search, .search__label, .search__input, .film-grid */
 
 @layer components {
+  .search__input {
+    padding-block: 0.25em;
+    padding-inline: 0.5em;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background-color: var(--color-surface);
+    color: inherit;
+  }
+
   .film-grid {
     padding-block: 1rem;
   }

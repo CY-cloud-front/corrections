@@ -5,9 +5,11 @@
   /* The width includes the padding and the border because of the first
      rule of the reset: *, *::before, *::after { box-sizing: border-box; } */
   .card {
-    padding: 1rem;
-    border: 1px solid;
-    border-radius: 0.5rem;
+    padding: var(--space-m);
+    border: 1px solid var(--color-border);
+    border-block-start: 0.25rem solid var(--color-genre);
+    border-radius: var(--radius);
+    background-color: var(--color-surface);
   }
 
   .title {

@@ -1,3 +1,56 @@
 /* Design tokens: colors, fonts, spacing, radius */
 /* Light theme on :root, dark theme on [data-theme="dark"] */
 /* Genre colors on [data-genre="..."] (action, adventure, comedy, drama, fantasy, romance) */
+
+:root {
+  --color-background: oklch(97% 0.01 85);
+  --color-text: oklch(25% 0.02 260);
+  --color-muted: oklch(48% 0.02 260);
+  --color-surface: oklch(100% 0 0);
+  --color-border: oklch(85% 0.01 260);
+  --color-accent: oklch(50% 0.15 260);
+  --color-on-accent: oklch(100% 0 0);
+  /* Genre colors are light in both themes: their text stays dark */
+  --color-on-genre: oklch(25% 0.02 260);
+
+  --space-s: 0.5rem;
+  --space-m: 1rem;
+  --space-l: 2rem;
+
+  --radius: 0.5rem;
+}
+
+[data-theme="dark"] {
+  --color-background: oklch(20% 0.01 260);
+  --color-text: oklch(93% 0.01 260);
+  --color-muted: oklch(72% 0.02 260);
+  --color-surface: oklch(26% 0.015 260);
+  --color-border: oklch(40% 0.02 260);
+  --color-accent: oklch(78% 0.12 260);
+  --color-on-accent: oklch(20% 0.01 260);
+}
+
+/* Same lightness and chroma: only the hue changes */
+[data-genre="action"] {
+  --color-genre: oklch(80% 0.12 30);
+}
+
+[data-genre="adventure"] {
+  --color-genre: oklch(80% 0.12 150);
+}
+
+[data-genre="comedy"] {
+  --color-genre: oklch(80% 0.12 95);
+}
+
+[data-genre="drama"] {
+  --color-genre: oklch(80% 0.12 290);
+}
+
+[data-genre="fantasy"] {
+  --color-genre: oklch(80% 0.12 220);
+}
+
+[data-genre="romance"] {
+  --color-genre: oklch(80% 0.12 350);
+}

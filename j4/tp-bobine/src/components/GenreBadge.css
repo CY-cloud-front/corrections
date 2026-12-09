@@ -6,6 +6,8 @@
     padding-block: 0.125em;
     padding-inline: 0.5em;
     border-radius: 1em;
+    background-color: var(--color-genre);
+    color: var(--color-on-genre);
     font-size: 0.875rem;
   }
 }

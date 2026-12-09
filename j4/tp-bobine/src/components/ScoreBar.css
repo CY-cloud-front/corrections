@@ -1,1 +1,18 @@
 /* ScoreBar: .score-bar, .score-bar__label, .score-bar__value, .score-bar__track, .score-bar__fill (--value goes from 0 to 100) */
+
+@layer components {
+  .score-bar__track {
+    block-size: 0.5rem;
+    border-radius: var(--radius);
+    background-color: var(--color-border);
+    overflow: hidden;
+  }
+
+  /* --value is a plain number: calc() turns it into a percentage */
+  .score-bar__fill {
+    display: block;
+    inline-size: calc(var(--value) * 1%);
+    block-size: 100%;
+    background-color: var(--color-accent);
+  }
+}
