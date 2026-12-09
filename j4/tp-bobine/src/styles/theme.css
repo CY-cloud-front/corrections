@@ -13,6 +13,8 @@
   /* Genre colors are light in both themes: their text stays dark */
   --color-on-genre: oklch(25% 0.02 260);
 
+  --font-family: system-ui, sans-serif;
+
   --space-s: 0.5rem;
   --space-m: 1rem;
   --space-l: 2rem;

@@ -54,6 +54,14 @@
     color: inherit;
   }
 
+  .site-header__count::before {
+    content: " (";
+  }
+
+  .site-header__count::after {
+    content: ")";
+  }
+
   /* A li preceded by another li: never before the first link */
   .site-header__links li + li::before {
     content: "· ";

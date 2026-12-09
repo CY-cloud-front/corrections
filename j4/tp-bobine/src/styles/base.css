@@ -3,11 +3,28 @@
 body {
   background-color: var(--color-background);
   color: var(--color-text);
+  font-family: var(--font-family);
   line-height: 1.5;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 600;
 }
 
 a {
   color: var(--color-accent);
+}
+
+/* External links: their href starts with http, the internal ones with # */
+a[href^="http"]::after {
+  content: " ↗";
+}
+
+::selection {
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
 }
 
 /* Only for keyboard focus: a mouse click does not show it */
@@ -30,6 +47,11 @@ a {
   border-radius: var(--radius);
   background-color: var(--color-accent);
   color: var(--color-on-accent);
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 .button--secondary {

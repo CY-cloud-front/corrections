@@ -10,6 +10,16 @@
     color: inherit;
   }
 
+  .search__input::placeholder {
+    color: var(--color-muted);
+    font-style: italic;
+  }
+
+  /* The placeholder is hidden as soon as the field holds some text */
+  .search__input:not(:placeholder-shown) {
+    border-color: var(--color-accent);
+  }
+
   /* As many columns of at least 9rem as the width allows */
   .film-grid {
     display: grid;

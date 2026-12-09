@@ -47,8 +47,22 @@
     font-weight: bold;
   }
 
+  /* The outline goes on the whole card, not on the link */
+  .card:has(.link:focus-visible) {
+    outline: 3px solid var(--color-accent);
+  }
+
+  .link:focus-visible {
+    outline: none;
+  }
+
   .title {
     font-size: 1rem;
+  }
+
+  /* data-genre holds the first genre of the film */
+  .card[data-genre="drama"] .title::before {
+    content: "🎭 ";
   }
 
   /* The link covers the whole card: a click anywhere opens the film */
