@@ -1,7 +1,25 @@
 /* ScoreBar: .score-bar, .score-bar__label, .score-bar__value, .score-bar__track, .score-bar__fill (--value goes from 0 to 100) */
 
 @layer components {
+  /* Named areas: the value goes after the track, whatever the HTML order */
+  .score-bar {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas: "label track value";
+    align-items: center;
+    gap: var(--space-m);
+  }
+
+  .score-bar__label {
+    grid-area: label;
+  }
+
+  .score-bar__value {
+    grid-area: value;
+  }
+
   .score-bar__track {
+    grid-area: track;
     block-size: 0.5rem;
     border-radius: var(--radius);
     background-color: var(--color-border);

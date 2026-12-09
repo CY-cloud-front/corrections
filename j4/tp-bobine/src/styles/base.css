@@ -39,8 +39,20 @@ a[href^="http"]::after {
   outline-offset: 3px;
 }
 
-/* A block with a width is centered by its auto margins */
+/* The React container, without its id: the element that holds .main.
+   dvh: the height that is really visible, even with the address bar of a phone */
+:has(> .main) {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 100dvh;
+}
+
+/* A block with a width is centered by its auto margins.
+   flex-grow pushes the footer to the bottom. In a flex column, .main is no
+   longer stretched: inline-size gives it back the full width, up to 70rem. */
 .main {
+  flex-grow: 1;
+  inline-size: 100%;
   max-inline-size: 70rem;
   margin-inline: auto;
   padding-block: var(--space-l);
@@ -66,4 +78,11 @@ a[href^="http"]::after {
 .button--secondary {
   background-color: transparent;
   color: var(--color-accent);
+}
+
+/* Centered in the room between the header and the footer */
+.main:has(> .not-found) {
+  display: grid;
+  place-content: center;
+  text-align: center;
 }

@@ -60,6 +60,34 @@
     font-weight: bold;
   }
 
+  /* subgrid: the dt and dd of every line share the two columns of the dl */
+  .film-page__facts {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: var(--space-m);
+  }
+
+  .film-page__facts > div {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+  }
+
+  .film-page__facts dt {
+    font-weight: bold;
+  }
+
+  .film-page__nav {
+    display: flex;
+    gap: var(--space-m);
+  }
+
+  /* On the right, even when there is no previous film */
+  .film-page__nav-link--next {
+    margin-inline-start: auto;
+    text-align: end;
+  }
+
   /* Wide screen: named areas, the poster and the info side by side.
      The grid-area are set here too: these areas do not exist on a phone. */
   @media (min-width: 40rem) {

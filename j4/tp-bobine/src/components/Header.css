@@ -34,6 +34,7 @@
 
   .site-header__links {
     display: flex;
+    gap: var(--space-s);
   }
 
   .site-header__link {
