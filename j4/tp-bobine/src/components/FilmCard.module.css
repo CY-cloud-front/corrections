@@ -1,2 +1,16 @@
 /* CSS Module: class names are scoped to FilmCard */
 /* .card, .image, .body, .year, .title, .link, .genres */
+
+@layer components {
+  /* The width includes the padding and the border because of the first
+     rule of the reset: *, *::before, *::after { box-sizing: border-box; } */
+  .card {
+    padding: 1rem;
+    border: 1px solid;
+    border-radius: 0.5rem;
+  }
+
+  .title {
+    font-size: 1rem;
+  }
+}

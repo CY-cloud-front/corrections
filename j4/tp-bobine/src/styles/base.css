@@ -8,3 +8,16 @@ body {
 :focus-visible {
   outline: 3px solid;
 }
+
+/* A block with a width is centered by its auto margins */
+.main {
+  max-inline-size: 70rem;
+  margin-inline: auto;
+  padding-block: 2rem;
+  padding-inline: 1rem;
+}
+
+.button {
+  padding-block: 0.5em;
+  padding-inline: 1em;
+}

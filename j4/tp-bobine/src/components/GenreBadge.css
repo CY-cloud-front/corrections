@@ -1,1 +1,11 @@
 /* GenreBadge: .genre-badge, [data-genre] */
+
+@layer components {
+  /* em: the padding follows the font size of the badge */
+  .genre-badge {
+    padding-block: 0.125em;
+    padding-inline: 0.5em;
+    border-radius: 1em;
+    font-size: 0.875rem;
+  }
+}
