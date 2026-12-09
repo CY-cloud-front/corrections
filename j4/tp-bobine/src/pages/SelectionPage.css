@@ -1,9 +1,9 @@
 /* SelectionPage: .selection-page, .selection-page__title, .selection-page__empty, .selection-grid */
 
 @layer components {
+  /* Phone: one column */
   .selection-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
     gap: var(--space-m);
     padding-block: 1rem;
   }
@@ -13,5 +13,11 @@
   .selection-grid .button {
     position: relative;
     margin-block-start: auto;
+  }
+
+  @media (min-width: 40rem) {
+    .selection-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
   }
 }

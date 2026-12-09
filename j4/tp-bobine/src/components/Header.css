@@ -8,8 +8,9 @@
     inset-block-start: 0;
     z-index: 1;
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: var(--space-m);
+    gap: var(--space-s) var(--space-m);
     padding-block: var(--space-s);
     padding-inline: var(--space-m);
     border-block-end: 1px solid var(--color-border);
@@ -23,6 +24,12 @@
     font-size: 1.5rem;
     font-weight: bold;
     text-decoration: none;
+  }
+
+  /* Phone: the navigation goes to its own line, below the logo and the button */
+  .site-header__nav {
+    order: 1;
+    flex-basis: 100%;
   }
 
   .site-header__links {
@@ -50,5 +57,13 @@
   /* A li preceded by another li: never before the first link */
   .site-header__links li + li::before {
     content: "· ";
+  }
+
+  /* Wide screen: one line, in the order of the HTML */
+  @media (min-width: 40rem) {
+    .site-header__nav {
+      order: 0;
+      flex-basis: auto;
+    }
   }
 }

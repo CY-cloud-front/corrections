@@ -1,13 +1,9 @@
 /* FilmPage: .film-page, __figure, __image, __info, __year, __title, __director, __genres, __synopsis, __facts, __scores, __subtitle, __nav, __nav-link (--previous, --next), .scores */
 
 @layer components {
+  /* Phone: one column, the blocks are stacked */
   .film-page {
     display: grid;
-    grid-template-columns: 20rem 1fr;
-    grid-template-areas:
-      "figure info"
-      "scores scores"
-      "nav nav";
     gap: var(--space-l);
   }
 
@@ -18,7 +14,7 @@
     position: relative;
     isolation: isolate;
     align-self: start;
-    grid-area: figure;
+    max-inline-size: 15rem;
   }
 
   .film-page__figure::before {
@@ -28,18 +24,6 @@
     z-index: -1;
     translate: 1rem 1rem;
     background-color: var(--color-genre);
-  }
-
-  .film-page__info {
-    grid-area: info;
-  }
-
-  .film-page__scores {
-    grid-area: scores;
-  }
-
-  .film-page__nav {
-    grid-area: nav;
   }
 
   .film-page__title {
@@ -67,5 +51,34 @@
   .film-page__synopsis::first-letter {
     font-size: 2em;
     font-weight: bold;
+  }
+
+  /* Wide screen: named areas, the poster and the info side by side.
+     The grid-area are set here too: these areas do not exist on a phone. */
+  @media (min-width: 40rem) {
+    .film-page {
+      grid-template-columns: 20rem 1fr;
+      grid-template-areas:
+        "figure info"
+        "scores scores"
+        "nav nav";
+    }
+
+    .film-page__figure {
+      grid-area: figure;
+      max-inline-size: none;
+    }
+
+    .film-page__info {
+      grid-area: info;
+    }
+
+    .film-page__scores {
+      grid-area: scores;
+    }
+
+    .film-page__nav {
+      grid-area: nav;
+    }
   }
 }
