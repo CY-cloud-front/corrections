@@ -1,12 +1,44 @@
 /* FilmPage: .film-page, __figure, __image, __info, __year, __title, __director, __genres, __synopsis, __facts, __scores, __subtitle, __nav, __nav-link (--previous, --next), .scores */
 
 @layer components {
+  .film-page {
+    display: grid;
+    grid-template-columns: 20rem 1fr;
+    grid-template-areas:
+      "figure info"
+      "scores scores"
+      "nav nav";
+    gap: var(--space-l);
+  }
+
+  .film-page__figure {
+    grid-area: figure;
+  }
+
+  .film-page__info {
+    grid-area: info;
+  }
+
+  .film-page__scores {
+    grid-area: scores;
+  }
+
+  .film-page__nav {
+    grid-area: nav;
+  }
+
   .film-page__title {
     border-block-end: 0.25rem solid var(--color-genre);
   }
 
   .film-page__director {
     color: var(--color-muted);
+  }
+
+  .film-page__genres {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s);
   }
 
   /* Margin collapsing: when two vertical margins touch, only the largest

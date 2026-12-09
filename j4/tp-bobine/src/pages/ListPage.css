@@ -10,7 +10,11 @@
     color: inherit;
   }
 
+  /* As many columns of at least 9rem as the width allows */
   .film-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+    gap: var(--space-m);
     padding-block: 1rem;
   }
 

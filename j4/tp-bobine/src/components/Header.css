@@ -2,6 +2,28 @@
    The link of the current page has aria-current="page" */
 
 @layer components {
+  .site-header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-m);
+    padding-block: var(--space-s);
+    padding-inline: var(--space-m);
+    border-block-end: 1px solid var(--color-border);
+  }
+
+  /* The auto margin pushes the navigation and the button to the right */
+  .site-header__logo {
+    margin-inline-end: auto;
+    color: inherit;
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-decoration: none;
+  }
+
+  .site-header__links {
+    display: flex;
+  }
+
   .site-header__link {
     text-decoration: none;
   }

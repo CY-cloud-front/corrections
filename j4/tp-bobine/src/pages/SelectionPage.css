@@ -1,1 +1,15 @@
 /* SelectionPage: .selection-page, .selection-page__title, .selection-page__empty, .selection-grid */
+
+@layer components {
+  .selection-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-m);
+    padding-block: 1rem;
+  }
+
+  /* The auto margin takes the free space above the button */
+  .selection-grid .button {
+    margin-block-start: auto;
+  }
+}
