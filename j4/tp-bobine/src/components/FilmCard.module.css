@@ -17,6 +17,11 @@
     border-block-start: 0.25rem solid var(--color-genre);
     border-radius: var(--radius);
     background-color: var(--color-surface);
+    transition: translate 0.2s;
+  }
+
+  .card:hover {
+    translate: 0 -0.25rem;
   }
 
   /* Takes the free height of the card */

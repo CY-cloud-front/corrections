@@ -14,6 +14,7 @@
   --color-border: light-dark(oklch(85% 0.01 260), oklch(40% 0.02 260));
   --color-accent: light-dark(oklch(50% 0.15 260), oklch(78% 0.12 260));
   --color-on-accent: light-dark(oklch(100% 0 0), oklch(20% 0.01 260));
+  --color-shadow: light-dark(oklch(0% 0 0 / 10%), oklch(0% 0 0 / 50%));
   /* Genre colors are light in both themes: their text stays dark */
   --color-on-genre: oklch(25% 0.02 260);
 

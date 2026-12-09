@@ -1,6 +1,16 @@
 /* ListPage: .list-page, .list-page__head, .list-page__title, .list-page__empty, .search, .search__label, .search__input, .film-grid */
 
 @layer components {
+  /* Hidden on screen but still read by screen readers, unlike display: none */
+  .search__label {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
   .search__input {
     padding-block: 0.25em;
     padding-inline: 0.5em;

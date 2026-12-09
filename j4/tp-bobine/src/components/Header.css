@@ -2,7 +2,8 @@
    The link of the current page has aria-current="page" */
 
 @layer components {
-  /* z-index: above the cards, positioned and later in the HTML */
+  /* z-index: above everything positioned and later in the HTML (the cards,
+     their year, the rectangle of the film page) */
   .site-header {
     position: sticky;
     inset-block-start: 0;
@@ -15,6 +16,7 @@
     padding-inline: var(--space-m);
     border-block-end: 1px solid var(--color-border);
     background-color: var(--color-background);
+    box-shadow: 0 0.125rem 0.5rem var(--color-shadow);
   }
 
   /* The auto margin pushes the navigation and the button to the right */
