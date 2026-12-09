@@ -3,13 +3,17 @@
 /* Genre colors on [data-genre="..."] (action, adventure, comedy, drama, fantasy, romance) */
 
 :root {
-  --color-background: oklch(97% 0.01 85);
-  --color-text: oklch(25% 0.02 260);
-  --color-muted: oklch(48% 0.02 260);
-  --color-surface: oklch(100% 0 0);
-  --color-border: oklch(85% 0.01 260);
-  --color-accent: oklch(50% 0.15 260);
-  --color-on-accent: oklch(100% 0 0);
+  /* light-dark(light, dark): the color-scheme picks one, from the system
+     setting until the first click on the button */
+  color-scheme: light dark;
+
+  --color-background: light-dark(oklch(97% 0.01 85), oklch(20% 0.01 260));
+  --color-text: light-dark(oklch(25% 0.02 260), oklch(93% 0.01 260));
+  --color-muted: light-dark(oklch(48% 0.02 260), oklch(72% 0.02 260));
+  --color-surface: light-dark(oklch(100% 0 0), oklch(26% 0.015 260));
+  --color-border: light-dark(oklch(85% 0.01 260), oklch(40% 0.02 260));
+  --color-accent: light-dark(oklch(50% 0.15 260), oklch(78% 0.12 260));
+  --color-on-accent: light-dark(oklch(100% 0 0), oklch(20% 0.01 260));
   /* Genre colors are light in both themes: their text stays dark */
   --color-on-genre: oklch(25% 0.02 260);
 
@@ -22,14 +26,19 @@
   --radius: 0.5rem;
 }
 
+/* After a click on the button, data-theme wins over the system setting */
+[data-theme="light"] {
+  color-scheme: light;
+}
+
 [data-theme="dark"] {
-  --color-background: oklch(20% 0.01 260);
-  --color-text: oklch(93% 0.01 260);
-  --color-muted: oklch(72% 0.02 260);
-  --color-surface: oklch(26% 0.015 260);
-  --color-border: oklch(40% 0.02 260);
-  --color-accent: oklch(78% 0.12 260);
-  --color-on-accent: oklch(20% 0.01 260);
+  color-scheme: dark;
+}
+
+/* Gray for a genre without a color. On every [data-genre], not only on :root:
+   otherwise a badge would inherit the color of its card. */
+[data-genre] {
+  --color-genre: oklch(80% 0 0);
 }
 
 /* Same lightness and chroma: only the hue changes */
