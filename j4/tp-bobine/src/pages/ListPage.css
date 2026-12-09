@@ -1,6 +1,12 @@
 /* ListPage: .list-page, .list-page__head, .list-page__title, .list-page__empty, .search, .search__label, .search__input, .film-grid */
 
-/* Only the style: the width and the color come from the card */
-.film-grid > li:nth-child(even) > article {
-  border-style: dashed;
+@layer components {
+  .film-grid {
+    padding-block: 1rem;
+  }
+
+  /* Only the style: the width and the color come from the card */
+  .film-grid > li:nth-child(even) > article {
+    border-style: dashed;
+  }
 }

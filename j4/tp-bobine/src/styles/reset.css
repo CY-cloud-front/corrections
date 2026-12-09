@@ -21,6 +21,10 @@ button {
   font: inherit;
 }
 
+/* ul[class] has a specificity of (0,1,1): one attribute and one type.
+   .film-grid has (0,1,0), so before the layers this reset rule won.
+   Now the reset layer comes first: any rule of a later layer wins over it,
+   whatever its specificity. */
 ul[class] {
   padding: 0;
   list-style: none;

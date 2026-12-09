@@ -1,6 +1,8 @@
 /* FilmPage: .film-page, __figure, __image, __info, __year, __title, __director, __genres, __synopsis, __facts, __scores, __subtitle, __nav, __nav-link (--previous, --next), .scores */
 
-.film-page__synopsis::first-letter {
-  font-size: 2em;
-  font-weight: bold;
+@layer components {
+  .film-page__synopsis::first-letter {
+    font-size: 2em;
+    font-weight: bold;
+  }
 }
