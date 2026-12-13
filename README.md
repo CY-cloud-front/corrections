@@ -23,6 +23,16 @@ Le TP évolutif : un tableau Kanban, étape par étape, dans les trois framework
 
 Chaque étape est publiée au fur et à mesure, avec un commit par étape et par framework : l'historique Git permet de voir ce qui change d'une étape à l'autre. Les bonus sont corrigés à la fin, dans des commits « bonus » à part : la dernière version est le projet complet.
 
+## Jour 4 · CSS et responsive
+
+Le fil rouge : habiller Bobine, un catalogue des films du studio Ghibli déjà écrit en React mais sans CSS, puis le rendre responsive.
+
+| Dossier | Contenu |
+| --- | --- |
+| [`j4/tp-bobine`](j4/tp-bobine) | Le TP Bobine, en 8 étapes |
+
+Un commit par étape, puis les bonus dans des commits à part. Les styles sont dans les fichiers `.css` du projet, le JSX n'est modifié qu'à l'étape 8 (l'image de la fiche), et `index.html` à l'étape 7.
+
 ## Lancer une correction
 
 Les dossiers avec un `package.json` utilisent Vite :
